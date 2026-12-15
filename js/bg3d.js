@@ -1,17 +1,30 @@
 // Tło całej strony: realistyczna płyta główna (granatowa maska) powielona bez końca,
 // widziana z oddali, powoli obracana, nieruchoma przy przewijaniu.
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+// Uruchamiane wyłącznie na mocniejszych komputerach (jak na głównej); telefony i tryb oszczędny zostają przy statycznym tle CSS.
+const mocny = () => {
+  if (!matchMedia('(min-width: 1024px) and (pointer: fine)').matches) return false;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  if ((navigator.hardwareConcurrency || 2) < 4) return false;
+  if (navigator.connection && navigator.connection.saveData) return false;
+  try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
+};
 
-const canvas = document.getElementById('bg3d');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const small = Math.min(innerWidth, innerHeight) < 720;
-const PAL = window.PALETA || {};                     // podgląd palet ?p=N (index.html)
-const BG = PAL.bg || '#060606';
+async function start() {
+  const [THREE, { RoomEnvironment }, { EffectComposer }, { RenderPass }, { ShaderPass }, { OutputPass }] = await Promise.all([
+    import('three'),
+    import('three/addons/environments/RoomEnvironment.js'),
+    import('three/addons/postprocessing/EffectComposer.js'),
+    import('three/addons/postprocessing/RenderPass.js'),
+    import('three/addons/postprocessing/ShaderPass.js'),
+    import('three/addons/postprocessing/OutputPass.js'),
+  ]);
+
+  const canvas = document.getElementById('bg3d');
+  if (!canvas) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = Math.min(innerWidth, innerHeight) < 720;
+  const PAL = window.PALETA || {};                     // podgląd palet ?p=N (index.html)
+  const BG = PAL.bg || '#060606';
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 1.5));
@@ -433,6 +446,16 @@ function frame(now) {
   step(pBlue, dt); step(pGold, dt);
   composer.render();
 }
-if (reduce) { world.rotation.y = 0.5; step(pBlue, 0); step(pGold, 0); composer.render(); }
-else renderer.setAnimationLoop(now => { if (!document.hidden) frame(now); });
-canvas.classList.add('on');
+  if (reduce) { world.rotation.y = 0.5; step(pBlue, 0); step(pGold, 0); composer.render(); }
+  else renderer.setAnimationLoop(now => { if (!document.hidden) frame(now); });
+  canvas.classList.add('on');
+}
+
+if (mocny()) {
+  const boot = () => start().catch(err => console.warn('bg3d:', err));
+  const schedule = () => setTimeout(() => ('requestIdleCallback' in window
+    ? requestIdleCallback(boot, { timeout: 2000 })
+    : boot()), 1200);
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule, { once: true });
+}
