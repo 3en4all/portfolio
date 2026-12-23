@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <meta name="description" content="Jacek Grodnicki — wsparcie IT małych firm, bezpieczeństwo poczty i danych, automatyzacja procesów, lokalne AI oraz strony firmowe i wizualizacje 3D.">
 <link rel="canonical" href="https://portfolio.3en4all.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22150 65 155 137%22%3E%3Cpath fill=%22%23e10600%22 d=%22M212 69 154 169 203 155 223 82ZM243 69 231 117 286 172 301 168ZM286 196 251 161 176 180 171 198Z%22/%3E%3C/svg%3E">
@@ -116,6 +115,8 @@ nav .links a.cta:hover{background:var(--acc-hi)}
 .case{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px;align-items:start}
 .case dl{margin:0}.case dt{font-weight:600;margin-top:12px}.case dt:first-child{margin-top:0}.case dd{margin:2px 0 0;color:var(--mute)}
 .shot{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-top:4px}
+.shot.phone{max-width:320px;margin-top:14px}
+.case .cap{margin:6px 0 0;font-size:13px;color:var(--mute)}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ba .card{padding:16px}
 .ba .card:first-child{border-color:rgba(201,162,74,.5)}
@@ -199,13 +200,36 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
   .gallery{grid-template-columns:1fr}
 }
 @media (max-width:380px){nav .links a{padding:8px 4px;font-size:11.5px}.brand svg{width:28px;height:26px}}
+
+.offer-section{padding:70px 0}
+.offer-section .offer-intro{max-width:760px;margin:0 0 28px;color:var(--mute)}
+.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:27px}
+.offer-card{display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;color:var(--text);text-decoration:none;transition:transform .18s,border-color .18s}
+.offer-card:hover,.offer-card:focus-visible{border-color:var(--acc-ink);transform:translateY(-3px)}
+.offer-card:focus-visible,.offer-actions a:focus-visible{outline:2px solid var(--acc-ink);outline-offset:4px}
+.offer-card h3{margin:0;font-size:23px;letter-spacing:-.025em;line-height:1.2;color:var(--text)}
+.offer-card p{color:var(--mute);font-size:15px;line-height:1.5;margin:0 0 18px}
+.offer-card .offer-bottom{display:flex;justify-content:space-between;align-items:end;gap:8px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.offer-price{font-size:24px;font-weight:750;color:var(--text);line-height:1.1;letter-spacing:-.035em;white-space:nowrap}
+.offer-price small{font-size:13px;font-weight:550;color:var(--mute);letter-spacing:0}
+.offer-arrow{color:var(--acc-ink);font-weight:750;font-size:22px}
+.offer-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+.offer-note{color:var(--mute);font-size:13px;margin:18px 0 0;max-width:800px}
+nav .links a.offer-en{margin-left:4px;border:1px solid rgba(255,255,255,.2);padding:4px 8px}
+@media(max-width:1020px){nav .brand small{display:none}}
+@media(max-width:760px){.offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.offer-section{padding:56px 0}nav .links a.offer-secondary{display:none}}
+@media(max-width:520px){.offer-grid{grid-template-columns:1fr}.offer-card{padding:20px;gap:9px}.offer-section{padding:44px 0}.offer-actions .btn{width:100%;text-align:center}.hero .btns{display:flex;flex-wrap:wrap;gap:8px}.hero .btns .btn{padding:12px 14px}.offer-card p{margin-bottom:10px}nav .links a.offer-en{padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){.offer-card{transition:none}}
+
+.offer-card.offer-highlight{border-color:var(--acc-ink);box-shadow:inset 0 3px 0 var(--acc-ink);background:linear-gradient(145deg,rgba(225,6,0,.10),transparent 65%),var(--panel)}
+.offer-card.offer-highlight .offer-price{color:var(--acc-ink)}
 </style>
 </head>
 <body>
 <div id="pasek" aria-hidden="true"></div>
 <nav><div class="wrap">
 <a class="brand" href="#"><svg viewBox="150 65 155 137" role="img" aria-label="3EN4ALL"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#b9c2d0"/><stop offset="1" stop-color="#6f7b8f"/></linearGradient></defs><path fill="url(#lg)" d="M212 69 154 169 203 155 223 82ZM243 69 231 117 286 172 301 168ZM286 196 251 161 176 180 171 198Z"/></svg><span>Jacek Grodnicki</span><small>IT · automatyzacja · 3D</small></a>
-<div class="links"><a href="#uslugi">Usługi</a><a href="#realizacje">Realizacje</a><a href="#jak-pracuje">Jak pracuję</a><a class="cta" href="#kontakt">Kontakt</a><button class="theme" type="button" aria-label="Zmień kolory: jasne / ciemne" title="Jasne / ciemne"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+<div class="links"><a href="#pakiety">Pakiety</a><a class="offer-secondary" href="#uslugi">Usługi</a><a href="#realizacje">Realizacje</a><a class="offer-secondary" href="#jak-pracuje">Jak pracuję</a><a class="offer-en" href="services/indexEn.html" lang="en" hreflang="en" title="Service offers in English" aria-label="Service offers in English">EN</a><a class="cta" href="#kontakt">Kontakt</a><button class="theme" type="button" aria-label="Zmień kolory: jasne / ciemne" title="Jasne / ciemne"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
 </div></nav>
 
 <canvas id="bg3d" aria-hidden="true"></canvas>
@@ -215,9 +239,11 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 <h1>Utrzymuję IT małych firm i automatyzuję to, co zjada wam czas.</h1>
 <p class="lead">Administracja i bezpieczeństwo, automatyzacja procesów i lokalne AI, a do tego strony i interaktywne prezentacje produktów. Jedna osoba do kontaktu, praca zdalna.</p>
 <p class="dla">Dla biur rachunkowych, kancelarii, serwisów i małych firm usługowych, które nie mają własnego informatyka.</p>
-<div class="btns"><a class="btn" href="#realizacje">Zobacz realizacje</a><a class="btn ghost" href="#kontakt">Opisz zlecenie</a></div>
+<div class="btns"><a class="btn" href="#pakiety">Pakiety i ceny</a><a class="btn ghost" href="#realizacje">Zobacz realizacje</a><a class="btn ghost" href="services/quote.html">Wyceń zlecenie</a></div>
 </div>
 </div></header>
+
+<section id="pakiety" class="offer-section alt"><div class="wrap"><div class="kick">Pakiety usług</div><h2>Wybierz zakres. Poznaj cenę i termin.</h2><p class="offer-intro">Konkretne usługi do wykonania zdalnie, z ustalonym zakresem, terminem i kryteriami odbioru. Przy każdym pakiecie znajdziesz ceny, przykłady i odpowiedzi na pytania.</p><div class="offer-grid"><a class="offer-card offer-highlight" href="services/ksef.html"><h3>KSeF na start</h3><p>Pomoc techniczna w uruchomieniu KSeF i pierwszej fakturze.</p><div class="offer-bottom"><span class="offer-price"><small>od</small> 390 zł</span><span class="offer-arrow" aria-hidden="true">→</span></div></a><a class="offer-card" href="services/office.html"><h3>Biuro i Excel</h3><p>Rejestry kosztów i zestawienia danych. Pilot faktur z poczty do Excela.</p><div class="offer-bottom"><span class="offer-price"><small>od</small> 690 zł</span><span class="offer-arrow" aria-hidden="true">→</span></div></a><a class="offer-card" href="services/websites.html"><h3>Strony firmowe</h3><p>Wizytówki i strony usługowe, z wygodnym kontaktem na telefonie.</p><div class="offer-bottom"><span class="offer-price"><small>od</small> 690 zł</span><span class="offer-arrow" aria-hidden="true">→</span></div></a><a class="offer-card" href="services/automation.html"><h3>n8n i AI</h3><p>Przepływy między narzędziami, kontrola błędów i ręczne zatwierdzenia.</p><div class="offer-bottom"><span class="offer-price"><small>od</small> 990 zł</span><span class="offer-arrow" aria-hidden="true">→</span></div></a><a class="offer-card" href="services/shorts.html"><h3>Shorty dla firm</h3><p>Pionowe filmy z montażem, napisami i spójnym stylem.</p><div class="offer-bottom"><span class="offer-price"><small>od</small> 490 zł</span><span class="offer-arrow" aria-hidden="true">→</span></div></a><a class="offer-card" href="services/telegram.html"><h3>Boty Telegram</h3><p>Prywatne alerty, raporty i proste karty decyzji.</p><div class="offer-bottom"><span class="offer-price"><small>od</small> 790 zł</span><span class="offer-arrow" aria-hidden="true">→</span></div></a></div><div class="offer-actions"><a class="btn" href="services/quote.html">Wyceń zlecenie</a><a class="btn ghost" href="services/index.html">Pełna oferta i cennik</a><a class="btn ghost" href="services/indexEn.html" hreflang="en" lang="en">Services in English</a></div><p class="offer-note">Ceny orientacyjne. Ostateczny zakres, termin i sposób rozliczenia potwierdzamy przed zamówieniem. Terminy po otrzymaniu uzgodnionych materiałów i dostępów.</p></div></section>
 
 <section id="uslugi"><div class="wrap">
 <div class="kick">Usługi</div>
@@ -246,19 +272,22 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 <div><h3>BlokerDanych</h3>
 <p>Aplikacja Windows, która offline zaczernia dane osobowe w plikach PDF — PESEL, adresy, numery kont — zanim dokument trafi dalej.</p>
 <img class="shot" src="assets/hero/blokerdanych.webp" alt="BlokerDanych: wykryte dane osobowe na testowej fakturze, zaznaczone do zaczernienia" loading="lazy" width="1280" height="720">
-<p style="margin-top:12px"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">OCR</span><span class="tag">MSIX</span><span class="tag">271 testów</span></p></div>
+<img class="shot" style="margin-top:10px" src="assets/hero/blokerdanych-wynik.webp" alt="BlokerDanych: ta sama testowa faktura po zapisie, dane zakryte czarnymi polami" loading="lazy" width="1280" height="720">
+<p class="cap">Wersja 0.1.5 na fakturze z danymi testowymi: wykrycie i wynik.</p>
+<p style="margin-top:12px"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">OCR</span><span class="tag">MSIX</span><span class="tag">393 testy</span></p></div>
 <div><dl><dt>Problem</dt><dd>Biura wysyłają skany z danymi osobowymi; ręczne zamazywanie jest wolne i zawodne.</dd>
 <dt>Rozwiązanie</dt><dd>Wykrywanie danych (także w skanach przez OCR) i trwałe usunięcie z pliku, bez internetu.</dd>
 <dt>Dla kogo</dt><dd>Biura rachunkowe, kancelarie, działy kadr: każdy, kto przekazuje dalej skany z danymi osobowymi.</dd>
-<dt>Model sprzedaży</dt><dd>Wersja podstawowa i płatny dodatek Pro w Microsoft Store.</dd></dl>
+<dt>Model sprzedaży</dt><dd>Bezpłatna wersja podstawowa i płatny dodatek Pro w Microsoft Store.</dd>
+<dt>Wersje</dt><dd>W sklepie: 0.1.1. W przygotowaniu: 0.1.5 — podgląd wyniku przed zapisem, weryfikacja zapisanego pliku, ostrzeżenia o skanach i oznaczanie mniej pewnych trafień.</dd></dl>
 <p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="https://apps.microsoft.com/detail/9PL22RNLQZ9W" target="_blank" rel="noopener">Microsoft Store</a> <a class="btn ghost" href="https://3en4all.com/software/bloker-danych/" target="_blank" rel="noopener">Opis na 3en4all.com</a></p></div>
 </div>
 
 <div class="case card" style="margin-top:16px">
 <div><h3>PhishingInspector</h3>
-<p>Analiza podejrzanej wiadomości e-mail: nagłówki, SPF/DKIM, ścieżka serwerów, linki i załączniki — z wynikiem zrozumiałym dla nie-informatyka. Wydanie v0.3.1-beta w wersjach PL / EN.</p>
+<p>Analiza podejrzanej wiadomości e-mail: nagłówki, SPF/DKIM, ścieżka serwerów, linki i załączniki — z wynikiem zrozumiałym dla nie-informatyka. Wydanie 0.3.1 (beta) w wersjach PL / EN, dostępne w Microsoft Store i na GitHubie.</p>
 <img class="shot" src="assets/hero/phishing.webp" alt="PhishingInspector: wynik analizy wiadomości oznaczonej jako niebezpieczna" loading="lazy" width="900" height="506">
-<p style="margin-top:12px"><span class="tag">Python</span><span class="tag">v0.3.1-beta</span><span class="tag">PL / EN</span><span class="tag">analiza nagłówków</span><span class="tag">open source</span></p></div>
+<p style="margin-top:12px"><span class="tag">Python</span><span class="tag">v0.3.1-beta</span><span class="tag">PL / EN</span><span class="tag">analiza nagłówków</span><span class="tag">97 testów</span><span class="tag">open source</span></p></div>
 <div><dl><dt>Problem</dt><dd>Pracownik nie odróżni fałszywej faktury od prawdziwej, a jedno kliknięcie wystarczy.</dd>
 <dt>Rozwiązanie</dt><dd>Przeciągasz wiadomość, dostajesz ocenę ryzyka i wyjaśnienie każdego sygnału.</dd>
 <dt>Dla kogo</dt><dd>Biura rachunkowe, serwisy IT, małe firmy objęte NIS2.</dd></dl>
@@ -267,19 +296,22 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 
 <div class="case card" style="margin-top:16px">
 <div><h3>sysMon</h3>
-<p>Lekki monitor zasobów i serwerów dla Windows: procesor, karta graficzna, pamięć, sieć, dyski, temperatury i wentylatory, a do tego lista uruchomionych usług z portami.</p>
-<img class="shot" src="assets/hero/sysmon.webp" alt="sysMon: kafelki procesora, karty graficznej, pamięci, sieci, dysków, temperatur i wentylatorów oraz lista lokalnych serwerów" loading="lazy" width="1296" height="640">
-<p style="margin-top:12px"><span class="tag">C#</span><span class="tag">.NET 10</span><span class="tag">WPF</span><span class="tag">LibreHardwareMonitor</span><span class="tag">ok. 0,3% CPU</span></p></div>
+<p>Lekki monitor zasobów i serwerów dla Windows: procesor, karta graficzna, pamięć, sieć, dyski, temperatury i wentylatory, a do tego lista uruchomionych usług z portami. Wersja 0.8 dodaje nadzór usług Windows, kontenerów Docker, WSL i n8n oraz historię incydentów.</p>
+<img class="shot" src="assets/hero/sysmon.webp" alt="sysMon: kafelki procesora, karty graficznej, pamięci, sieci, dysków, temperatur i wentylatorów oraz lista lokalnych serwerów, dane przykładowe" loading="lazy" width="1040" height="700">
+<p class="cap">Widok z danymi przykładowymi. Temperatury i wentylatory odczytuje wersja spoza sklepu.</p>
+<p style="margin-top:12px"><span class="tag">C#</span><span class="tag">.NET 10</span><span class="tag">WPF</span><span class="tag">LibreHardwareMonitor</span><span class="tag">ok. 0,3% CPU</span><span class="tag">0.8</span></p></div>
 <div><dl><dt>Problem</dt><dd>Menedżer zadań nie pokaże naraz temperatur, pamięci karty graficznej i tego, która usługa nasłuchuje na jakim porcie.</dd>
 <dt>Rozwiązanie</dt><dd>Jedno okno z kafelkami i historią, alerty progowe (temperatura, pamięć, miejsce i stan dysków), panel serwerów i zdarzeń Windows.</dd>
-<dt>Dla kogo</dt><dd>Administratorzy małych firm, właściciele domowych serwerów i stanowisk z lokalnym AI.</dd></dl>
-<p style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><a class="btn" href="https://github.com/3en4all/sysMonBy3en4all" target="_blank" rel="noopener">Kod na GitHubie</a> <span class="soon">Microsoft Store — wkrótce</span></p></div>
+<dt>Dla kogo</dt><dd>Administratorzy małych firm, właściciele domowych serwerów i stanowisk z lokalnym AI.</dd>
+<dt>Wersja Pro (dodatek)</dt><dd>Historia z 7 i 30 dni, analiza zdarzeń przez lokalny model AI, własne cele nadzoru.</dd></dl>
+<p style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><a class="btn" href="https://github.com/3en4all/sysMonBy3en4all" target="_blank" rel="noopener">Kod na GitHubie (starsza wersja)</a> <span class="soon">0.8 w certyfikacji Microsoft Store</span></p></div>
 </div>
 
 <div class="case card" style="margin-top:16px">
 <div><h3>Zlepiaki</h3>
 <p>Gra 3D na Androida dla dzieci 9–13 lat (wczesna alfa — w budowie). Całkowicie offline: bez kont, czatu, reklam i zbierania danych, z własnymi postaciami i grafikami.</p>
-<p style="margin-top:12px"><span class="tag">Godot 3D</span><span class="tag">Android</span><span class="tag">offline</span><span class="tag">wczesna alfa</span></p></div>
+<p style="margin-top:12px"><span class="tag">Godot 3D</span><span class="tag">Android</span><span class="tag">offline</span><span class="tag">wczesna alfa</span></p>
+<img class="shot phone" src="assets/hero/zlepiaki.webp" alt="Zlepiaki: osioł z rakietą na grzbiecie na scenie 3D" loading="lazy" width="540" height="486"></div>
 <div><dl><dt>Założenie</dt><dd>Prosta, bezpieczna gra edukacyjno-zręcznościowa bez śledzenia, reklam i mikropłatności.</dd>
 <dt>Stan</dt><dd>Wersja 3D zbudowana w Godot (12 rzeczy, 66 par, testy lokalne zaliczone); przed publikacją czekają testy na telefonie i wybór docelowej nazwy pakietu.</dd></dl>
 <p style="margin-top:16px"><span class="soon">Wczesna alfa — przed publikacją</span></p></div>
@@ -363,7 +395,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 <div class="grid zasady">
 <div class="card"><h3>Człowiek zatwierdza</h3><p>Wysyłki, płatności i usuwanie danych zawsze czekają na akceptację. Tak działają Office AI i automat publikacji.</p></div>
 <div class="card"><h3>Dane zostają u was</h3><p>Lokalne modele i narzędzia offline tam, gdzie się da. BlokerDanych i odczyt skanów działają bez internetu.</p></div>
-<div class="card"><h3>Dowód zamiast obietnicy</h3><p>Testy i opis tego, co sprawdzone, a czego nie. BlokerDanych ma 271 testów, Office AI automatycznie sprawdzane 17 decyzji.</p></div>
+<div class="card"><h3>Dowód zamiast obietnicy</h3><p>Testy i opis tego, co sprawdzone, a czego nie. BlokerDanych ma 393 testy, Office AI automatycznie sprawdzane 17 decyzji.</p></div>
 <div class="card"><h3>Kopia przed zmianą</h3><p>Przed edycją plików i konfiguracji robię kopię. Każdą zmianę da się cofnąć.</p></div>
 </div>
 <ol class="steps">
@@ -388,7 +420,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 <div class="kick">Kontakt</div>
 <h2>Opisz, co ma działać</h2>
 <p class="lead">Napisz kilka zdań o problemie albo pomyśle. Odpowiem z pytaniami albo propozycją zakresu.</p>
-<p class="lead" style="margin-top:14px;font-size:16px">Na początek wystarczy na przykład: „Biuro, cztery osoby, faktury przychodzą na jedną skrzynkę. Chcemy co rano listę do zapłaty”.</p>
+<p style="margin-top:14px"><a class="btn" href="services/quote.html">Przygotuj zapytanie o wycenę</a> <a class="btn ghost" href="services/index.html">Zobacz pakiety i zakresy</a></p><p class="lead" style="margin-top:14px;font-size:16px">Na początek wystarczy na przykład: „Biuro, cztery osoby, faktury przychodzą na jedną skrzynkę. Chcemy co rano listę do zapłaty”.</p>
 </div>
 <div class="box">
 <a class="mail" href="mailto:jacek.grodnicki@proton.me?subject=Zlecenie%20%E2%80%94%20opis">jacek.grodnicki@proton.me</a>

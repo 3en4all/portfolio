@@ -1,0 +1,47 @@
+(() => {
+  const form = document.getElementById('quote-form');
+  const service = document.getElementById('service');
+  const budget = document.getElementById('budget');
+  const deadline = document.getElementById('deadline');
+  const problem = document.getElementById('problem');
+  const result = document.getElementById('result');
+  const draft = document.getElementById('draft');
+  const email = document.getElementById('email-draft');
+  const copyStatus = document.getElementById('copy-status');
+  const en = document.documentElement.lang === 'en';
+  const preset = new URLSearchParams(location.search).get('service');
+  if (preset && Array.from(service.options).some(option => option.value === preset)) service.value = preset;
+  document.getElementById('generate').disabled = false;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    problem.setCustomValidity('');
+    if (problem.value.trim().length < 10) {
+      problem.setCustomValidity(en ? 'Please describe the expected outcome in at least 10 characters.' : 'Opisz oczekiwany efekt w co najmniej 10 znakach.');
+    }
+    if (!form.reportValidity()) return;
+    const name = service.options[service.selectedIndex].text;
+    const when = deadline.value || (en ? 'Flexible / to be agreed' : 'Do uzgodnienia');
+    const cost = budget.value || (en ? 'To be agreed' : 'Do uzgodnienia');
+    const subject = (en ? 'Quote request – ' : 'Zapytanie o wycenę – ') + name;
+    const text = en
+      ? 'Hello,\n\nI would like to enquire about the following project.\n\nService: '+name+'\nBudget: '+cost+'\nPreferred date: '+when+'\n\nExpected outcome:\n'+problem.value.trim()+'\n\nBest regards,'
+      : 'Dzień dobry,\n\nChciałbym zapytać o wycenę następującego zlecenia.\n\nUsługa: '+name+'\nBudżet: '+cost+'\nPreferowany termin: '+when+'\n\nOczekiwany efekt:\n'+problem.value.trim()+'\n\nPozdrawiam,';
+    draft.value = text;
+    email.href = 'mailto:kontakt@3en4all.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
+    result.hidden = false;
+    copyStatus.textContent = '';
+    result.scrollIntoView({behavior: 'auto', block:'start'});
+  });
+  form.addEventListener('input', () => {problem.setCustomValidity('');result.hidden = true;copyStatus.textContent = '';});
+  document.getElementById('copy').addEventListener('click', async () => {
+    try {
+      if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(draft.value);
+      copyStatus.textContent = en ? 'Enquiry copied.' : 'Zapytanie skopiowane.';
+    } catch {
+      draft.focus();
+      draft.select();
+      copyStatus.textContent = en ? 'Text selected. Copy it using Ctrl+C.' : 'Tekst zaznaczony. Skopiuj go przez Ctrl+C.';
+    }
+  });
+})();
