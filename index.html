@@ -122,6 +122,13 @@ nav .links a.cta:hover{background:var(--acc-hi)}
 .ba .card:first-child{border-color:rgba(201,162,74,.5)}
 .ba .card:last-child{border-color:rgba(225,6,0,.55)}
 .gallery{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:20px}
+.gallery-filters{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;margin-top:18px}
+.gallery-filters label{display:grid;gap:4px;max-width:100%;font-size:14px;color:var(--text)}
+.gallery-filters select,#d .preview-share-url{max-width:100%;min-height:36px;border:1px solid var(--line);border-radius:6px;padding:6px 9px;background:var(--bg);color:var(--text);font:inherit}
+.gallery-filters button{min-height:36px;border:1px solid var(--line);border-radius:6px;padding:6px 9px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}
+.gallery-filters select:focus-visible,.gallery-filters button:focus-visible,#d .preview-share-url:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
+.gallery-result{flex-basis:100%;margin:0;color:var(--mute);font-size:14px}
+.gallery-filters[hidden],.gallery .frame[hidden]{display:none}
 .frame{display:block;color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);transition:transform .15s,box-shadow .15s}
 .frame:focus-visible,#d :is(a,button):focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 .frame:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.18)}
@@ -182,7 +189,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 dialog{border:0;padding:0;background:none;max-width:95vw}
 #d{width:min(1280px,95vw);max-height:92dvh;border:1px solid var(--line);border-radius:12px;overflow:auto;background:var(--panel);color:var(--text)}
-#d[open]{display:grid;grid-template-rows:auto minmax(0,1fr);height:min(92dvh,930px)}
+#d[open]{height:min(92dvh,930px)}
+#d .preview-content{position:relative;display:grid;grid-template-rows:auto auto minmax(0,1fr);height:100%;background:var(--panel)}
 #d .preview-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
 #d .preview-heading{display:flex;flex:1 1 200px;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 4px}
 #d .preview-title{font-size:15px}
@@ -191,8 +199,32 @@ dialog{border:0;padding:0;background:none;max-width:95vw}
 #d :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
 #d button[aria-pressed="true"]{border-color:var(--acc-ink);color:var(--acc-ink);font-weight:700}
 #d :is(button,a):hover{text-decoration:underline}
-#d .preview-stage{position:relative;overflow:hidden;background:var(--bg);touch-action:pan-y pinch-zoom}
+#d :is(button,a):disabled{opacity:.55;cursor:default}
+#d .preview-share-url{flex:1 1 240px;min-width:0;font-size:13px}
+#d .preview-share-status{color:var(--mute);font-size:13px}
+#d .preview-share-status:empty{position:absolute}
+#d .preview-quote{border-color:var(--acc-ink);color:var(--acc-ink);font-weight:700}
+#d .preview-thumbs{display:flex;gap:8px;grid-row:2;overflow:auto;padding:8px 12px;border-bottom:1px solid var(--line)}
+#d .preview-thumbs button{display:grid;flex:0 0 104px;gap:3px;justify-items:stretch;align-content:start;padding:4px;text-align:left;white-space:normal}
+#d .preview-thumbs img{width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:3px}
+#d .preview-thumbs button[aria-current="true"]{border:2px solid var(--acc-ink);padding:3px}
+#d .preview-stage{display:grid;grid-row:3;grid-template-columns:minmax(0,1fr);overflow:hidden;background:var(--bg);touch-action:pan-y pinch-zoom}
+#d .preview-stage.is-comparing{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1px;background:var(--line)}
+#d .preview-pane{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0;background:var(--bg)}
+#d .preview-pane-label{display:none;padding:5px 10px;color:var(--mute);font-size:13px;text-align:center}
+#d .is-comparing .preview-pane-label{display:block}
+#d .preview-pane-view{position:relative;grid-row:2;overflow:hidden}
+#d [hidden]{display:none}
+@media(max-width:899px){#d [data-device="compare"]{display:none}}
 #d iframe{position:absolute;inset:0 auto auto 50%;display:block;border:0;background:#fff;transform-origin:center top}
+#d.preview-expanded{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;overflow:hidden}
+#d.preview-expanded .preview-content{grid-template-rows:minmax(0,1fr)}
+#d.preview-expanded .preview-stage{grid-row:1}
+#d.preview-expanded .preview-thumbs{display:none}
+#d.preview-expanded .preview-tools{position:absolute;z-index:1;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));padding:0;border:0}
+#d.preview-expanded .preview-tools > :not(.preview-heading,.preview-fullscreen){display:none}
+#d.preview-expanded .preview-heading{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#d.preview-expanded .preview-fullscreen{min-height:44px;box-shadow:0 2px 12px #0005}
 dialog img{display:block;max-width:94vw;max-height:90vh;border-radius:10px}
 .shot{cursor:zoom-in}
 dialog::backdrop{background:rgba(0,0,0,.75)}
@@ -377,78 +409,104 @@ nav .links a.offer-en{margin-left:4px;border:1px solid rgba(255,255,255,.2);padd
 <div class="sub" id="r-strony">
 <h3>Przykładowe strony internetowe</h3>
 <p>Otwórz makietę i zobacz, jak układ wygląda na komputerze i telefonie. Firmy, ceny i dane w przykładach są fikcyjne.</p>
+<div class="gallery-filters" role="group" aria-label="Filtry galerii" hidden>
+  <label>Branża
+    <select class="gallery-industry">
+      <option value="">Wszystkie branże</option>
+      <option value="home">Dom i wnętrza</option>
+      <option value="food">Gastronomia</option>
+      <option value="leisure">Turystyka i wydarzenia</option>
+      <option value="wellbeing">Zdrowie, ruch i uroda</option>
+      <option value="technology">Technologia i transport</option>
+      <option value="professional">Usługi profesjonalne</option>
+      <option value="education">Edukacja</option>
+    </select>
+  </label>
+  <label>Typ strony
+    <select class="gallery-layout">
+      <option value="">Wszystkie typy</option>
+      <option value="presentation">Prezentacja i oferta</option>
+      <option value="catalog">Katalog lub menu</option>
+      <option value="booking">Rezerwacja lub zapytanie</option>
+      <option value="schedule">Program lub grafik</option>
+      <option value="tracking">Status zgłoszenia</option>
+    </select>
+  </label>
+  <button type="button" class="gallery-reset">Wyczyść filtry</button>
+  <p class="gallery-result" role="status"></p>
+</div>
 <div class="gallery">
-<a class="frame" href="koncepcje/architecture.html">
+<a class="frame" data-industry="home" data-layout="presentation" href="koncepcje/architecture.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/architecture.jpg" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Pracownia architektoniczna</b><span>Fotografia wnętrza i prezentacja projektu</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
 </a>
-<a class="frame" href="koncepcje/coffee.html">
+<a class="frame" data-industry="food" data-layout="catalog" href="koncepcje/coffee.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/coffee.jpg" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Palarnia kawy</b><span>Katalog produktów z opisami smaków i cenami</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
 </a>
-<a class="frame" href="koncepcje/forestCabins.html">
+<a class="frame" data-industry="leisure" data-layout="booking" href="koncepcje/forestCabins.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/forestCabins.jpg" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Domki wypoczynkowe</b><span>Duże zdjęcie i porównanie noclegów</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
 </a>
-<a class="frame" href="koncepcje/fitness.html">
+<a class="frame" data-industry="wellbeing" data-layout="schedule" href="koncepcje/fitness.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/fitness.jpg" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Studio treningowe</b><span>Kontrastowa typografia, karnet i grafik</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
 </a>
-<a class="frame" href="koncepcje/logistics.html">
+<a class="frame" data-industry="technology" data-layout="presentation" href="koncepcje/logistics.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/logistics.jpg" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Firma transportowa</b><span>Etapy dostawy i zakres przewozów</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
 </a>
-<a class="frame" href="koncepcje/conference.html">
+<a class="frame" data-industry="leisure" data-layout="schedule" href="koncepcje/conference.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/conference.jpg" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Konferencja miejska</b><span>Plakat i program wydarzenia</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
 </a>
-<a class="frame" href="koncepcje/kancelaria.html">
+<a class="frame" data-industry="professional" data-layout="presentation" href="koncepcje/kancelaria.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/kancelaria.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Kancelaria prawna</b><span>stonowana, zaufanie, typografia szeryfowa</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
 </a>
-<a class="frame" href="koncepcje/serwis.html">
+<a class="frame" data-industry="technology" data-layout="tracking" href="koncepcje/serwis.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/serwis.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Serwis komputerowy</b><span>cennik, szybki kontakt, status zgłoszenia</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
 </a>
-<a class="frame" href="koncepcje/gabinet.html">
+<a class="frame" data-industry="wellbeing" data-layout="booking" href="koncepcje/gabinet.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/gabinet.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Gabinet fizjoterapii</b><span>jasna, spokojna, rezerwacja wizyt</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
 </a>
-<a class="frame" href="koncepcje/eventy.html">
+<a class="frame" data-industry="leisure" data-layout="booking" href="koncepcje/eventy.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/eventy.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Dekoracje i eventy</b><span>duże zdjęcia, formularz z datą i liczbą gości</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
 </a>
-<a class="frame" href="koncepcje/remonty.html">
+<a class="frame" data-industry="home" data-layout="presentation" href="koncepcje/remonty.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/remonty.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Firma remontowa</b><span>telefon na wierzchu, przed/po, liczby</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
 </a>
-<a class="frame" href="koncepcje/restauracja.html">
+<a class="frame" data-industry="food" data-layout="catalog" href="koncepcje/restauracja.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/restauracja.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Restauracja</b><span>ciemna, klimatyczna, menu i rezerwacja stolika</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
 </a>
-<a class="frame" href="koncepcje/ksiegowosc.html">
+<a class="frame" data-industry="professional" data-layout="presentation" href="koncepcje/ksiegowosc.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/ksiegowosc.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Biuro rachunkowe</b><span>kalkulator ceny, pakiety, bezpłatna wycena</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
 </a>
-<a class="frame" href="koncepcje/fryzjer.html">
+<a class="frame" data-industry="wellbeing" data-layout="booking" href="koncepcje/fryzjer.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/fryzjer.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Salon fryzjerski</b><span>elegancka, cennik, rezerwacja online</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
 </a>
-<a class="frame" href="koncepcje/jezyki.html">
+<a class="frame" data-industry="education" data-layout="catalog" href="koncepcje/jezyki.html">
   <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
   <img src="koncepcje/img/jezyki.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
   <span class="frame-copy"><b>Szkoła językowa</b><span>energiczna, test poziomujący, oferta kursów</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
@@ -513,76 +571,213 @@ nav .links a.offer-en{margin-left:4px;border:1px solid rgba(255,255,255,.2);padd
 <footer class="dark"><div class="wrap"><span>© 2026 Jacek Grodnicki</span><span>IT · automatyzacja · strony · 3D</span></div><div class="wrap" style="margin-top:8px;font-size:12px"><span>Serwer zapisuje krótkie logi techniczne bez adresu IP (przez 14 dni). <a href="https://3en4all.com/prywatnosc.html" style="color:var(--d-acc)">Prywatność</a></span></div></footer>
 
 <dialog id="d" aria-labelledby="preview-title">
-  <div class="preview-tools">
-    <div class="preview-heading" aria-live="polite" aria-atomic="true">
-      <strong class="preview-title" id="preview-title">Podgląd strony</strong>
-      <span class="preview-count"></span>
+  <div class="preview-content">
+    <div class="preview-tools">
+      <div class="preview-heading" aria-live="polite" aria-atomic="true">
+        <strong class="preview-title" id="preview-title">Podgląd strony</strong>
+        <span class="preview-count"></span>
+      </div>
+      <div class="preview-nav" role="group" aria-label="Przeglądanie makiet">
+        <button type="button" class="preview-prev" aria-keyshortcuts="ArrowLeft">Poprzednia</button>
+        <button type="button" class="preview-next" aria-keyshortcuts="ArrowRight">Następna</button>
+      </div>
+      <div class="preview-modes" role="group" aria-label="Szerokość podglądu">
+        <button type="button" data-device="desktop" aria-pressed="false">Komputer</button>
+        <button type="button" data-device="phone" aria-pressed="false">Telefon</button>
+        <button type="button" data-device="compare" aria-pressed="false">Porównaj</button>
+      </div>
+      <button class="preview-list-toggle" type="button" aria-expanded="false" aria-controls="preview-thumbs">Miniatury</button>
+      <button class="preview-share" type="button">Skopiuj link</button>
+      <a class="preview-tab" target="_blank" rel="noopener">Otwórz w nowej karcie ↗</a>
+      <a class="preview-quote" href="services/quote.html?service=websites">Chcę stronę w tym stylu</a>
+      <button class="preview-fullscreen" type="button">Pełny ekran</button>
+      <button class="preview-close" type="button" autofocus>Zamknij</button>
+      <input class="preview-share-url" type="url" aria-label="Link do makiety" readonly hidden>
+      <span class="preview-share-status" role="status"></span>
     </div>
-    <div class="preview-nav" role="group" aria-label="Przeglądanie makiet">
-      <button type="button" class="preview-prev" aria-keyshortcuts="ArrowLeft">Poprzednia</button>
-      <button type="button" class="preview-next" aria-keyshortcuts="ArrowRight">Następna</button>
+    <div class="preview-thumbs" id="preview-thumbs" role="group" aria-label="Miniatury makiet" hidden></div>
+    <div class="preview-stage">
+      <div class="preview-pane">
+        <strong class="preview-pane-label">Komputer</strong>
+        <div class="preview-pane-view"><iframe title="Podgląd strony"></iframe></div>
+      </div>
+      <div class="preview-pane preview-comparison" hidden>
+        <strong class="preview-pane-label">Telefon</strong>
+        <div class="preview-pane-view"><iframe title="Widok telefonu"></iframe></div>
+      </div>
     </div>
-    <div class="preview-modes" role="group" aria-label="Szerokość podglądu">
-      <button type="button" data-device="desktop" aria-pressed="false">Komputer</button>
-      <button type="button" data-device="phone" aria-pressed="false">Telefon</button>
-    </div>
-    <a class="preview-tab" target="_blank" rel="noopener">Otwórz w nowej karcie ↗</a>
-    <button class="preview-close" type="button" autofocus>Zamknij</button>
   </div>
-  <div class="preview-stage"><iframe title="Podgląd strony"></iframe></div>
 </dialog>
 <dialog id="m3d" aria-label="Model 3D produktu"><button class="x" type="button" aria-label="Zamknij">×</button><div class="v3d"><span class="st">Ładowanie modelu 3D…</span></div></dialog>
 <dialog id="lb" aria-label="Powiększony zrzut ekranu"><button class="x" type="button" aria-label="Zamknij">×</button><img alt=""></dialog>
 <script>
 const preview = document.getElementById('d');
+const previewContent = preview.querySelector('.preview-content');
 const previewFrame = preview.querySelector('iframe');
 const previewStage = preview.querySelector('.preview-stage');
+const previewComparison = preview.querySelector('.preview-comparison');
+const comparisonFrame = previewComparison.querySelector('iframe');
 const previewTitle = preview.querySelector('.preview-title');
 const previewCount = preview.querySelector('.preview-count');
 const previewTab = preview.querySelector('.preview-tab');
 const previewPrev = preview.querySelector('.preview-prev');
 const previewNext = preview.querySelector('.preview-next');
+const previewFullscreen = preview.querySelector('.preview-fullscreen');
+const previewQuote = preview.querySelector('.preview-quote');
+const previewListToggle = preview.querySelector('.preview-list-toggle');
+const previewThumbs = preview.querySelector('.preview-thumbs');
+const previewShare = preview.querySelector('.preview-share');
+const previewShareUrl = preview.querySelector('.preview-share-url');
+const previewShareStatus = preview.querySelector('.preview-share-status');
 const previewModes = preview.querySelectorAll('[data-device]');
+const comparisonMedia = matchMedia('(min-width: 900px)');
 const gallery = document.querySelector('.gallery');
 const galleryCards = [...gallery.querySelectorAll('a.frame')];
+const galleryFilters = document.querySelector('.gallery-filters');
+const galleryIndustry = galleryFilters.querySelector('.gallery-industry');
+const galleryLayout = galleryFilters.querySelector('.gallery-layout');
+const galleryResult = galleryFilters.querySelector('.gallery-result');
 const lb = document.getElementById('lb');
 const lbImg = lb.querySelector('img');
 let previewDevice = 'desktop';
 let previewIndex = 0;
+let previewCards = galleryCards;
+
+function applyGalleryFilters() {
+  let visibleCount = 0;
+  for (const card of galleryCards) {
+    card.hidden = Boolean((galleryIndustry.value && card.dataset.industry !== galleryIndustry.value) ||
+      (galleryLayout.value && card.dataset.layout !== galleryLayout.value));
+    if (!card.hidden) visibleCount++;
+  }
+  galleryResult.textContent = visibleCount
+    ? 'Widoczne makiety · ' + visibleCount + ' z ' + galleryCards.length
+    : 'Brak makiet dla wybranych filtrów.';
+}
+
+function cardSlug(card) {
+  return card.getAttribute('href').split('/').pop().replace(/\.html$/, '');
+}
+
+function sizePreviewFrame(frame, phone, fillPhone = false) {
+  const {clientWidth, clientHeight} = frame.parentElement;
+  if (!clientWidth) return;
+  const phoneWidth = fillPhone ? clientWidth : Math.min(390, clientWidth);
+  const width = phone ? phoneWidth : Math.max(1024, clientWidth);
+  const scale = clientWidth / Math.max(width, clientWidth);
+  frame.style.width = width + 'px';
+  frame.style.height = Math.ceil(clientHeight / scale) + 'px';
+  frame.style.transform = 'translateX(-50%) scale(' + scale + ')';
+}
 
 function sizePreview() {
-  const {clientWidth, clientHeight} = previewStage;
-  if (!clientWidth) return;
-  const width = previewDevice === 'phone' ? Math.min(390, clientWidth) : Math.max(1024, clientWidth);
-  const scale = clientWidth / Math.max(width, clientWidth);
-  previewFrame.style.width = width + 'px';
-  previewFrame.style.height = Math.ceil(clientHeight / scale) + 'px';
-  previewFrame.style.transform = 'translateX(-50%) scale(' + scale + ')';
+  const fillPhone = preview.classList.contains('preview-expanded') && matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+  sizePreviewFrame(previewFrame, previewDevice === 'phone', fillPhone);
+  if (previewDevice === 'compare') sizePreviewFrame(comparisonFrame, true);
 }
 
 function selectPreviewDevice(device) {
   previewDevice = device;
   previewModes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.device === device)));
+  const comparing = device === 'compare';
+  previewComparison.hidden = !comparing;
+  previewStage.classList.toggle('is-comparing', comparing);
+  if (comparing) {
+    comparisonFrame.title = 'Widok telefonu · ' + previewTitle.textContent;
+    comparisonFrame.src = previewFrame.src;
+  } else {
+    comparisonFrame.removeAttribute('src');
+  }
   sizePreview();
 }
 
+function setPreviewExpanded(expanded) {
+  preview.classList.toggle('preview-expanded', expanded);
+  previewFullscreen.textContent = expanded ? 'Wyjdź z pełnego ekranu' : 'Pełny ekran';
+  sizePreview();
+}
+
+function exitPreviewFullscreen() {
+  if (document.fullscreenElement === previewContent) {
+    document.exitFullscreen().catch(() => {});
+  } else {
+    setPreviewExpanded(false);
+  }
+}
+
 function showPreview(index) {
-  previewIndex = (index + galleryCards.length) % galleryCards.length;
-  const card = galleryCards[previewIndex];
+  previewIndex = (index + previewCards.length) % previewCards.length;
+  const card = previewCards[previewIndex];
   const title = card.querySelector('b').textContent;
   previewTitle.textContent = title;
-  previewCount.textContent = (previewIndex + 1) + ' z ' + galleryCards.length;
+  previewCount.textContent = (previewIndex + 1) + ' z ' + previewCards.length;
   previewFrame.title = 'Podgląd strony · ' + title;
   previewTab.href = card.href;
-  previewFrame.src = card.href;
+  if (previewFrame.src !== card.href) previewFrame.src = card.href;
+  if (previewDevice === 'compare') {
+    comparisonFrame.title = 'Widok telefonu · ' + title;
+    if (comparisonFrame.src !== card.href) comparisonFrame.src = card.href;
+  }
+  const quoteUrl = new URL(previewQuote.getAttribute('href'), location.href);
+  quoteUrl.searchParams.set('makieta', title);
+  previewQuote.href = quoteUrl.href;
+  const shareUrl = new URL(location.href);
+  shareUrl.search = '';
+  shareUrl.searchParams.set('makieta', cardSlug(card));
+  shareUrl.hash = 'r-strony';
+  previewShareUrl.value = shareUrl.href;
+  previewShareUrl.hidden = true;
+  previewShareStatus.textContent = '';
+  updatePreviewThumbs();
+}
+
+function updatePreviewThumbs() {
+  for (const [index, button] of Array.from(previewThumbs.children).entries()) {
+    button.setAttribute('aria-current', String(index === previewIndex));
+    if (index === previewIndex && !previewThumbs.hidden && !preview.classList.contains('preview-expanded')) {
+      button.scrollIntoView({block: 'nearest', inline: 'nearest'});
+    }
+  }
+}
+
+function setPreviewThumbsVisible(visible) {
+  previewThumbs.hidden = !visible;
+  previewListToggle.setAttribute('aria-expanded', String(visible));
+  if (visible) updatePreviewThumbs();
+}
+
+function openPreview(card) {
+  previewCards = galleryCards.filter(item => !item.hidden);
+  const index = previewCards.indexOf(card);
+  if (index < 0) return;
+  previewPrev.disabled = previewCards.length === 1;
+  previewNext.disabled = previewCards.length === 1;
+  setPreviewThumbsVisible(false);
+  previewThumbs.replaceChildren(...previewCards.map((item, position) => {
+    const button = document.createElement('button');
+    const image = document.createElement('img');
+    button.type = 'button';
+    image.src = item.querySelector('img').src;
+    image.alt = '';
+    image.loading = 'lazy';
+    button.append(image, item.querySelector('b').textContent);
+    button.addEventListener('click', () => showPreview(position));
+    return button;
+  }));
+  selectPreviewDevice(matchMedia('(max-width: 700px)').matches ? 'phone' : 'desktop');
+  showPreview(index);
+  preview.showModal();
+  sizePreview();
 }
 
 function handlePreviewKey(event) {
   if (!preview.open || event.defaultPrevented) return;
   const insideFrame = event.currentTarget !== document;
-  if (event.key === 'Escape' && insideFrame) {
+  const expanded = preview.classList.contains('preview-expanded');
+  if (event.key === 'Escape' && (expanded || insideFrame)) {
     event.preventDefault();
-    preview.close();
+    if (expanded) exitPreviewFullscreen();
+    else preview.close();
     return;
   }
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
@@ -590,7 +785,9 @@ function handlePreviewKey(event) {
       event.target.isContentEditable || event.target.closest?.('input, textarea, select')) return;
   const button = event.key === 'ArrowLeft' ? previewPrev : previewNext;
   event.preventDefault();
-  if (insideFrame || event.target === document.body) button.focus({preventScroll: true});
+  if (insideFrame || event.target === document.body) {
+    (expanded ? previewFullscreen : button).focus({preventScroll: true});
+  }
   button.click();
 }
 
@@ -631,32 +828,90 @@ function addPreviewSwipe(surface) {
 
 previewPrev.addEventListener('click', () => showPreview(previewIndex - 1));
 previewNext.addEventListener('click', () => showPreview(previewIndex + 1));
+previewListToggle.addEventListener('click', () => setPreviewThumbsVisible(previewThumbs.hidden));
+previewShare.addEventListener('click', async () => {
+  const link = previewShareUrl.value;
+  try {
+    await navigator.clipboard.writeText(link);
+    if (preview.open && previewShareUrl.value === link) previewShareStatus.textContent = 'Skopiowano link do makiety.';
+  } catch {
+    if (!preview.open || previewShareUrl.value !== link) return;
+    previewShareUrl.hidden = false;
+    previewShareUrl.focus();
+    previewShareUrl.select();
+    previewShareStatus.textContent = 'Skopiuj zaznaczony link.';
+  }
+});
+previewFullscreen.addEventListener('click', () => {
+  if (preview.classList.contains('preview-expanded')) {
+    exitPreviewFullscreen();
+    return;
+  }
+  setPreviewExpanded(true);
+  if (document.fullscreenEnabled && previewContent.requestFullscreen) {
+    // Gdy przeglądarka odrzuci żądanie, podgląd nadal wypełnia jej obszar.
+    previewContent.requestFullscreen({navigationUI: 'hide'}).catch(() => {});
+  }
+});
+previewContent.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement !== previewContent) setPreviewExpanded(false);
+  else if (!preview.open || !preview.classList.contains('preview-expanded')) exitPreviewFullscreen();
+});
 document.addEventListener('keydown', handlePreviewKey);
 addPreviewSwipe(previewStage);
 previewModes.forEach(button => button.addEventListener('click', () => selectPreviewDevice(button.dataset.device)));
+comparisonMedia.addEventListener('change', event => {
+  if (!event.matches && previewDevice === 'compare') selectPreviewDevice('desktop');
+});
 new ResizeObserver(sizePreview).observe(previewStage);
+
+galleryFilters.addEventListener('change', applyGalleryFilters);
+galleryFilters.querySelector('.gallery-reset').addEventListener('click', () => {
+  galleryIndustry.value = '';
+  galleryLayout.value = '';
+  applyGalleryFilters();
+});
+galleryFilters.hidden = false;
+applyGalleryFilters();
+
 gallery.addEventListener('click', event => {
   const card = event.target.closest('a.frame');
   if (!card || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
       event.shiftKey || event.altKey || typeof preview.showModal !== 'function') return;
   event.preventDefault();
-  showPreview(galleryCards.indexOf(card));
-  preview.showModal();
-  selectPreviewDevice(matchMedia('(max-width: 700px)').matches ? 'phone' : 'desktop');
+  openPreview(card);
 });
 preview.querySelector('.preview-close').addEventListener('click', () => preview.close());
 preview.addEventListener('click', event => { if (event.target === preview) preview.close(); });
-previewFrame.addEventListener('load', () => {
-  const frameDocument = previewFrame.contentDocument;
-  if (!frameDocument?.documentElement || !previewFrame.hasAttribute('src')) return;
-  frameDocument.addEventListener('keydown', handlePreviewKey);
-  // Dotyk wewnątrz ramki podlega stylom i zdarzeniom jej własnego dokumentu.
-  frameDocument.documentElement.style.touchAction = 'pan-y pinch-zoom';
-  addPreviewSwipe(frameDocument);
-});
+for (const frame of [previewFrame, comparisonFrame]) {
+  frame.addEventListener('load', () => {
+    const frameDocument = frame.contentDocument;
+    if (!frameDocument?.documentElement || !frame.hasAttribute('src')) return;
+    frameDocument.addEventListener('keydown', handlePreviewKey);
+    // Dotyk wewnątrz ramki podlega stylom i zdarzeniom jej własnego dokumentu.
+    frameDocument.documentElement.style.touchAction = 'pan-y pinch-zoom';
+    addPreviewSwipe(frameDocument);
+  });
+}
 preview.addEventListener('close', () => {
-  if (!preview.open) previewFrame.removeAttribute('src');
+  if (preview.open) return;
+  exitPreviewFullscreen();
+  previewFrame.removeAttribute('src');
+  comparisonFrame.removeAttribute('src');
+  const url = new URL(location.href);
+  if (url.searchParams.has('makieta')) {
+    url.searchParams.delete('makieta');
+    history.replaceState(history.state, '', url.href);
+  }
 });
+const linkedSlug = new URLSearchParams(location.search).get('makieta');
+const linkedCard = linkedSlug && galleryCards.find(card => cardSlug(card) === linkedSlug);
+if (linkedCard && typeof preview.showModal === 'function') {
+  if (linkedCard.hidden) galleryFilters.querySelector('.gallery-reset').click();
+  document.getElementById('r-strony').scrollIntoView();
+  linkedCard.focus({preventScroll: true});
+  openPreview(linkedCard);
+}
 // powiększanie zrzutów: klik albo Enter, zamyka klik lub Esc
 document.querySelectorAll('.shot').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');const o=()=>{lbImg.src=i.src;lbImg.alt=i.alt;lb.showModal()};i.onclick=o;i.onkeydown=e=>{if(e.key==='Enter')o()}});
 lb.querySelector('.x').onclick=()=>lb.close();

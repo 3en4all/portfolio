@@ -9,8 +9,18 @@
   const email = document.getElementById('email-draft');
   const copyStatus = document.getElementById('copy-status');
   const en = document.documentElement.lang === 'en';
-  const preset = new URLSearchParams(location.search).get('service');
+  const params = new URLSearchParams(location.search);
+  const preset = params.get('service');
+  const referenceNote = document.getElementById('quote-reference');
+  const example = preset === 'websites' ? params.get('makieta')?.trim().slice(0, 120) : '';
+  const reference = example ? (en ? 'Reference layout: ' : 'Układ referencyjny: ') + example : '';
   if (preset && Array.from(service.options).some(option => option.value === preset)) service.value = preset;
+  if (reference) {
+    referenceNote.textContent = reference;
+    const showReference = () => { referenceNote.hidden = service.value !== 'websites'; };
+    showReference();
+    service.addEventListener('change', showReference);
+  }
   document.getElementById('generate').disabled = false;
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -22,10 +32,11 @@
     const name = service.options[service.selectedIndex].text;
     const when = deadline.value || (en ? 'Flexible / to be agreed' : 'Do uzgodnienia');
     const cost = budget.value || (en ? 'To be agreed' : 'Do uzgodnienia');
+    const layout = reference && service.value === 'websites' ? reference + '\n' : '';
     const subject = (en ? 'Quote request – ' : 'Zapytanie o wycenę – ') + name;
     const text = en
-      ? 'Hello,\n\nI would like to enquire about the following project.\n\nService: '+name+'\nBudget: '+cost+'\nPreferred date: '+when+'\n\nExpected outcome:\n'+problem.value.trim()+'\n\nBest regards,'
-      : 'Dzień dobry,\n\nChciałbym zapytać o wycenę następującego zlecenia.\n\nUsługa: '+name+'\nBudżet: '+cost+'\nPreferowany termin: '+when+'\n\nOczekiwany efekt:\n'+problem.value.trim()+'\n\nPozdrawiam,';
+      ? 'Hello,\n\nI would like to enquire about the following project.\n\nService: '+name+'\nBudget: '+cost+'\nPreferred date: '+when+'\n'+layout+'\nExpected outcome:\n'+problem.value.trim()+'\n\nBest regards,'
+      : 'Dzień dobry,\n\nChciałbym zapytać o wycenę następującego zlecenia.\n\nUsługa: '+name+'\nBudżet: '+cost+'\nPreferowany termin: '+when+'\n'+layout+'\nOczekiwany efekt:\n'+problem.value.trim()+'\n\nPozdrawiam,';
     draft.value = text;
     email.href = 'mailto:kontakt@3en4all.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
     result.hidden = false;
