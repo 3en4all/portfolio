@@ -191,7 +191,7 @@ dialog{border:0;padding:0;background:none;max-width:95vw}
 #d :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
 #d button[aria-pressed="true"]{border-color:var(--acc-ink);color:var(--acc-ink);font-weight:700}
 #d :is(button,a):hover{text-decoration:underline}
-#d .preview-stage{position:relative;overflow:hidden;background:var(--bg)}
+#d .preview-stage{position:relative;overflow:hidden;background:var(--bg);touch-action:pan-y pinch-zoom}
 #d iframe{position:absolute;inset:0 auto auto 50%;display:block;border:0;background:#fff;transform-origin:center top}
 dialog img{display:block;max-width:94vw;max-height:90vh;border-radius:10px}
 .shot{cursor:zoom-in}
@@ -594,9 +594,45 @@ function handlePreviewKey(event) {
   button.click();
 }
 
+function addPreviewSwipe(surface) {
+  let start = null;
+
+  surface.addEventListener('touchstart', event => {
+    start = null;
+    if (!preview.open || event.touches.length !== 1 || event.target.isContentEditable ||
+        event.target.closest?.('input, textarea, select, button')) return;
+    const {identifier, screenX, screenY} = event.touches[0];
+    start = {identifier, screenX, screenY};
+  }, {passive: true});
+
+  surface.addEventListener('touchmove', event => {
+    if (!start) return;
+    const touch = event.touches[0];
+    const dx = Math.abs(touch.screenX - start.screenX);
+    const dy = Math.abs(touch.screenY - start.screenY);
+    if (event.touches.length !== 1 || (dy > 16 && dy > dx)) start = null;
+  }, {passive: true});
+
+  surface.addEventListener('touchcancel', () => { start = null; }, {passive: true});
+
+  surface.addEventListener('touchend', event => {
+    const origin = start;
+    start = null;
+    if (!origin || !preview.open || event.defaultPrevented || event.touches.length) return;
+    const touch = Array.from(event.changedTouches).find(point => point.identifier === origin.identifier);
+    if (!touch) return;
+    const dx = touch.screenX - origin.screenX;
+    const dy = touch.screenY - origin.screenY;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+    if (event.cancelable) event.preventDefault();
+    showPreview(previewIndex + (dx < 0 ? 1 : -1));
+  }, {passive: false});
+}
+
 previewPrev.addEventListener('click', () => showPreview(previewIndex - 1));
 previewNext.addEventListener('click', () => showPreview(previewIndex + 1));
 document.addEventListener('keydown', handlePreviewKey);
+addPreviewSwipe(previewStage);
 previewModes.forEach(button => button.addEventListener('click', () => selectPreviewDevice(button.dataset.device)));
 new ResizeObserver(sizePreview).observe(previewStage);
 gallery.addEventListener('click', event => {
@@ -611,7 +647,12 @@ gallery.addEventListener('click', event => {
 preview.querySelector('.preview-close').addEventListener('click', () => preview.close());
 preview.addEventListener('click', event => { if (event.target === preview) preview.close(); });
 previewFrame.addEventListener('load', () => {
-  previewFrame.contentDocument?.addEventListener('keydown', handlePreviewKey);
+  const frameDocument = previewFrame.contentDocument;
+  if (!frameDocument?.documentElement || !previewFrame.hasAttribute('src')) return;
+  frameDocument.addEventListener('keydown', handlePreviewKey);
+  // Dotyk wewnątrz ramki podlega stylom i zdarzeniom jej własnego dokumentu.
+  frameDocument.documentElement.style.touchAction = 'pan-y pinch-zoom';
+  addPreviewSwipe(frameDocument);
 });
 preview.addEventListener('close', () => {
   if (!preview.open) previewFrame.removeAttribute('src');
