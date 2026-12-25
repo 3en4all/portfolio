@@ -579,7 +579,7 @@ function showPreview(index) {
 
 function handlePreviewKey(event) {
   if (!preview.open || event.defaultPrevented) return;
-  const insideFrame = event.currentTarget !== preview;
+  const insideFrame = event.currentTarget !== document;
   if (event.key === 'Escape' && insideFrame) {
     event.preventDefault();
     preview.close();
@@ -590,13 +590,13 @@ function handlePreviewKey(event) {
       event.target.isContentEditable || event.target.closest?.('input, textarea, select')) return;
   const button = event.key === 'ArrowLeft' ? previewPrev : previewNext;
   event.preventDefault();
-  if (insideFrame) button.focus({preventScroll: true});
+  if (insideFrame || event.target === document.body) button.focus({preventScroll: true});
   button.click();
 }
 
 previewPrev.addEventListener('click', () => showPreview(previewIndex - 1));
 previewNext.addEventListener('click', () => showPreview(previewIndex + 1));
-preview.addEventListener('keydown', handlePreviewKey);
+document.addEventListener('keydown', handlePreviewKey);
 previewModes.forEach(button => button.addEventListener('click', () => selectPreviewDevice(button.dataset.device)));
 new ResizeObserver(sizePreview).observe(previewStage);
 gallery.addEventListener('click', event => {
