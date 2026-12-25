@@ -182,13 +182,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 dialog{border:0;padding:0;background:none;max-width:95vw}
 #d{width:min(1280px,95vw);max-height:92dvh;border:1px solid var(--line);border-radius:12px;overflow:auto;background:var(--panel);color:var(--text)}
+#d[open]{display:grid;grid-template-rows:auto minmax(0,1fr);height:min(92dvh,930px)}
 #d .preview-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
 #d .preview-title{flex:1 1 200px;padding:0 4px;font-size:15px}
-#d .preview-modes{display:flex;gap:4px}
+#d :is(.preview-modes,.preview-nav){display:flex;gap:4px}
 #d :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
 #d button[aria-pressed="true"]{border-color:var(--acc-ink);color:var(--acc-ink);font-weight:700}
 #d :is(button,a):hover{text-decoration:underline}
-#d .preview-stage{position:relative;height:min(76dvh,850px);overflow:hidden;background:var(--bg)}
+#d .preview-stage{position:relative;overflow:hidden;background:var(--bg)}
 #d iframe{position:absolute;inset:0 auto auto 50%;display:block;border:0;background:#fff;transform-origin:center top}
 dialog img{display:block;max-width:94vw;max-height:90vh;border-radius:10px}
 .shot{cursor:zoom-in}
@@ -511,7 +512,11 @@ nav .links a.offer-en{margin-left:4px;border:1px solid rgba(255,255,255,.2);padd
 
 <dialog id="d" aria-labelledby="preview-title">
   <div class="preview-tools">
-    <strong class="preview-title" id="preview-title">Podgląd strony</strong>
+    <strong class="preview-title" id="preview-title" aria-live="polite">Podgląd strony</strong>
+    <div class="preview-nav" role="group" aria-label="Przeglądanie makiet">
+      <button type="button" class="preview-prev">Poprzednia</button>
+      <button type="button" class="preview-next">Następna</button>
+    </div>
     <div class="preview-modes" role="group" aria-label="Szerokość podglądu">
       <button type="button" data-device="desktop" aria-pressed="false">Komputer</button>
       <button type="button" data-device="phone" aria-pressed="false">Telefon</button>
@@ -530,9 +535,12 @@ const previewStage = preview.querySelector('.preview-stage');
 const previewTitle = preview.querySelector('.preview-title');
 const previewTab = preview.querySelector('.preview-tab');
 const previewModes = preview.querySelectorAll('[data-device]');
+const gallery = document.querySelector('.gallery');
+const galleryCards = [...gallery.querySelectorAll('a.frame')];
 const lb = document.getElementById('lb');
 const lbImg = lb.querySelector('img');
 let previewDevice = 'desktop';
+let previewIndex = 0;
 
 function sizePreview() {
   const {clientWidth, clientHeight} = previewStage;
@@ -550,18 +558,26 @@ function selectPreviewDevice(device) {
   sizePreview();
 }
 
-previewModes.forEach(button => button.addEventListener('click', () => selectPreviewDevice(button.dataset.device)));
-new ResizeObserver(sizePreview).observe(previewStage);
-document.querySelector('.gallery').addEventListener('click', event => {
-  const card = event.target.closest('a.frame');
-  if (!card || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
-      event.shiftKey || event.altKey || typeof preview.showModal !== 'function') return;
-  event.preventDefault();
+function showPreview(index) {
+  previewIndex = (index + galleryCards.length) % galleryCards.length;
+  const card = galleryCards[previewIndex];
   const title = card.querySelector('b').textContent;
   previewTitle.textContent = title;
   previewFrame.title = 'Podgląd strony · ' + title;
   previewTab.href = card.href;
   previewFrame.src = card.href;
+}
+
+preview.querySelector('.preview-prev').addEventListener('click', () => showPreview(previewIndex - 1));
+preview.querySelector('.preview-next').addEventListener('click', () => showPreview(previewIndex + 1));
+previewModes.forEach(button => button.addEventListener('click', () => selectPreviewDevice(button.dataset.device)));
+new ResizeObserver(sizePreview).observe(previewStage);
+gallery.addEventListener('click', event => {
+  const card = event.target.closest('a.frame');
+  if (!card || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+      event.shiftKey || event.altKey || typeof preview.showModal !== 'function') return;
+  event.preventDefault();
+  showPreview(galleryCards.indexOf(card));
   preview.showModal();
   selectPreviewDevice(matchMedia('(max-width: 700px)').matches ? 'phone' : 'desktop');
 });
