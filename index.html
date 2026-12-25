@@ -122,13 +122,17 @@ nav .links a.cta:hover{background:var(--acc-hi)}
 .ba .card:first-child{border-color:rgba(201,162,74,.5)}
 .ba .card:last-child{border-color:rgba(225,6,0,.55)}
 .gallery{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:20px}
-.frame{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);cursor:zoom-in;transition:transform .15s,box-shadow .15s}
+.frame{display:block;color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);transition:transform .15s,box-shadow .15s}
+.frame:focus-visible,#d :is(a,button):focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px}
 .frame:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.18)}
 .frame .bar{height:26px;display:flex;gap:6px;align-items:center;padding:0 10px;border-bottom:1px solid var(--line)}
 .frame .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
 .frame img{display:block;width:100%;height:auto;aspect-ratio:1280/800;object-fit:cover}
-.frame figcaption{padding:12px 14px;font-size:14px;color:var(--mute)}
-.frame figcaption b{color:var(--text)}
+#r-strony{scroll-margin-top:85px}
+.frame-copy{display:grid;gap:4px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.frame-copy b{font-size:16px;color:var(--text)}
+.frame-copy strong{margin-top:5px;color:var(--acc-ink)}
+.frame:hover .frame-copy strong,.frame:focus-visible .frame-copy strong{text-decoration:underline}
 .v3d{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#d9dce0 url(assets/3d/poster.jpg) center/cover;touch-action:none}
 .v3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 .v3d .btn{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);box-shadow:0 4px 16px rgba(0,0,0,.25)}
@@ -177,7 +181,15 @@ footer{padding:28px 0;color:var(--d-mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
 dialog{border:0;padding:0;background:none;max-width:95vw}
-dialog iframe{width:min(1280px,92vw);height:85vh;border:0;border-radius:10px;background:#fff}
+#d{width:min(1280px,95vw);max-height:92dvh;border:1px solid var(--line);border-radius:12px;overflow:auto;background:var(--panel);color:var(--text)}
+#d .preview-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+#d .preview-title{flex:1 1 200px;padding:0 4px;font-size:15px}
+#d .preview-modes{display:flex;gap:4px}
+#d :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+#d button[aria-pressed="true"]{border-color:var(--acc-ink);color:var(--acc-ink);font-weight:700}
+#d :is(button,a):hover{text-decoration:underline}
+#d .preview-stage{position:relative;height:min(76dvh,850px);overflow:hidden;background:var(--bg)}
+#d iframe{position:absolute;inset:0 auto auto 50%;display:block;border:0;background:#fff;transform-origin:center top}
 dialog img{display:block;max-width:94vw;max-height:90vh;border-radius:10px}
 .shot{cursor:zoom-in}
 dialog::backdrop{background:rgba(0,0,0,.75)}
@@ -254,7 +266,7 @@ nav .links a.offer-en{margin-left:4px;border:1px solid rgba(255,255,255,.2);padd
 <div class="card"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Bezpieczeństwo poczty i danych</h3><p>Sprawdzenie SPF/DKIM/DMARC, analiza podejrzanych wiadomości, anonimizacja dokumentów przed wysłaniem.</p><ul class="do"><li>sprawdzenie rekordów poczty domeny z raportem, co poprawić,</li><li>ocena podejrzanej wiadomości, zanim ktoś kliknie,</li><li>zaczernienie danych osobowych w PDF przed wysyłką.</li></ul><span class="tag">NIS2</span><span class="tag">RODO</span><span class="tag">phishing</span></div>
 <div class="card"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></svg></div><h3>Automatyzacja procesów</h3><p>Raporty, publikacje, przetwarzanie plików — zamienione w skrypty i kolejki, które działają same.</p><ul class="do"><li>porządkowanie poczty i faktur z akceptacją człowieka,</li><li>harmonogram publikacji w mediach społecznościowych,</li><li>zestawienia z plików CSV i Excel bez ręcznego kopiowania.</li></ul><span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">n8n — w nauce</span></div>
 <div class="card"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><h3>Lokalne AI w firmie</h3><p>Modele językowe i rozpoznawanie mowy na waszym komputerze. Bez wysyłania dokumentów na zewnątrz.</p><ul class="do"><li>transkrypcja nagrań i spotkań offline,</li><li>odczyt tekstu ze skanów bez chmury,</li><li>dobór modelu do sprzętu, który już macie.</li></ul><span class="tag">Ollama</span><span class="tag">ASR/TTS</span><span class="tag">offline</span></div>
-<div class="card"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div><h3>Strony firmowe</h3><p>Proste, szybkie strony jednostronicowe: oferta, kontakt, mapa. Dopasowane do telefonu.</p><ul class="do"><li>strona z ofertą, formularzem i mapą,</li><li>odświeżenie starej strony i wersja na telefon,</li><li>dziewięć koncepcji do obejrzenia niżej w Realizacjach.</li></ul><span class="tag">one page</span><span class="tag">responsywne</span></div>
+<div class="card"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div><h3>Strony firmowe</h3><p>Proste, szybkie strony jednostronicowe: oferta, kontakt, mapa. Dopasowane do telefonu.</p><ul class="do"><li>strona z ofertą, formularzem i mapą,</li><li>odświeżenie starej strony i wersja na telefon,</li><li><a href="#r-strony">zobacz przykładowe układy stron</a>.</li></ul><span class="tag">one page</span><span class="tag">responsywne</span></div>
 <div class="card"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div><h3>Wizualizacje produktów 3D</h3><p>Model produktu, który klient obraca w przeglądarce — na stronę, do sklepu, do kampanii.</p><ul class="do"><li>model ze zdjęć produktu albo pliku etykiety,</li><li>osadzenie na stronie sklepu,</li><li>drugi wariant etykiety na tej samej bryle.</li></ul><span class="tag">WebGL</span><span class="tag">GLB</span></div>
 </div>
 </div></section>
@@ -360,18 +372,84 @@ nav .links a.offer-en{margin-left:4px;border:1px solid rgba(255,255,255,.2);padd
 </div>
 
 <div class="sub" id="r-strony">
-<h3>Strony <span>koncepcje graficzne</span></h3>
-<p>Przykładowe projekty dla fikcyjnych firm. Kliknij, żeby otworzyć działającą stronę.</p>
+<h3>Przykładowe strony internetowe</h3>
+<p>Otwórz makietę i zobacz, jak układ wygląda na komputerze i telefonie. Firmy, ceny i dane w przykładach są fikcyjne.</p>
 <div class="gallery">
-<figure class="frame" data-src="koncepcje/kancelaria.html"><div class="bar"><i></i><i></i><i></i></div><img src="koncepcje/img/kancelaria.png" alt="Koncepcja strony: Kancelaria" loading="lazy" width="1280" height="800"><figcaption><b>Kancelaria prawna</b> · stonowana, zaufanie, typografia szeryfowa</figcaption></figure>
-<figure class="frame" data-src="koncepcje/serwis.html"><div class="bar"><i></i><i></i><i></i></div><img src="koncepcje/img/serwis.png" alt="Koncepcja strony: Serwis IT" loading="lazy" width="1280" height="800"><figcaption><b>Serwis komputerowy</b> · cennik, szybki kontakt, status zgłoszenia</figcaption></figure>
-<figure class="frame" data-src="koncepcje/gabinet.html"><div class="bar"><i></i><i></i><i></i></div><img src="koncepcje/img/gabinet.png" alt="Koncepcja strony: Gabinet" loading="lazy" width="1280" height="800"><figcaption><b>Gabinet fizjoterapii</b> · jasna, spokojna, rezerwacja wizyt</figcaption></figure>
-<figure class="frame" data-src="koncepcje/eventy.html"><div class="bar"><i></i><i></i><i></i></div><img src="koncepcje/img/eventy.png" alt="Koncepcja strony: Dekoracje eventowe" loading="lazy" width="1280" height="800"><figcaption><b>Dekoracje i eventy</b> · duże zdjęcia, formularz z datą i liczbą gości</figcaption></figure>
-<figure class="frame" data-src="koncepcje/remonty.html"><div class="bar"><i></i><i></i><i></i></div><img src="koncepcje/img/remonty.png" alt="Koncepcja strony: Firma remontowa" loading="lazy" width="1280" height="800"><figcaption><b>Firma remontowa</b> · telefon na wierzchu, przed/po, liczby</figcaption></figure>
-<figure class="frame" data-src="koncepcje/restauracja.html"><div class="bar"><i></i><i></i><i></i></div><img src="koncepcje/img/restauracja.png" alt="Koncepcja strony: Restauracja" loading="lazy" width="1280" height="800"><figcaption><b>Restauracja</b> · ciemna, klimatyczna, menu i rezerwacja stolika</figcaption></figure>
-<figure class="frame" data-src="koncepcje/ksiegowosc.html"><div class="bar"><i></i><i></i><i></i></div><img src="koncepcje/img/ksiegowosc.png" alt="Koncepcja strony: Biuro rachunkowe" loading="lazy" width="1280" height="800"><figcaption><b>Biuro rachunkowe</b> · kalkulator ceny, pakiety, bezpłatna wycena</figcaption></figure>
-<figure class="frame" data-src="koncepcje/fryzjer.html"><div class="bar"><i></i><i></i><i></i></div><img src="koncepcje/img/fryzjer.png" alt="Koncepcja strony: Salon fryzjerski" loading="lazy" width="1280" height="800"><figcaption><b>Salon fryzjerski</b> · elegancka, cennik, rezerwacja online</figcaption></figure>
-<figure class="frame" data-src="koncepcje/jezyki.html"><div class="bar"><i></i><i></i><i></i></div><img src="koncepcje/img/jezyki.png" alt="Koncepcja strony: Szkoła językowa" loading="lazy" width="1280" height="800"><figcaption><b>Szkoła językowa</b> · energiczna, test poziomujący, oferta kursów</figcaption></figure>
+<a class="frame" href="koncepcje/architecture.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/architecture.jpg" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Pracownia architektoniczna</b><span>Fotografia wnętrza i prezentacja projektu</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
+<a class="frame" href="koncepcje/coffee.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/coffee.jpg" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Palarnia kawy</b><span>Katalog produktów z opisami smaków i cenami</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
+<a class="frame" href="koncepcje/forestCabins.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/forestCabins.jpg" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Domki wypoczynkowe</b><span>Duże zdjęcie i porównanie noclegów</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
+<a class="frame" href="koncepcje/fitness.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/fitness.jpg" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Studio treningowe</b><span>Kontrastowa typografia, karnet i grafik</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
+<a class="frame" href="koncepcje/logistics.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/logistics.jpg" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Firma transportowa</b><span>Etapy dostawy i zakres przewozów</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
+<a class="frame" href="koncepcje/conference.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/conference.jpg" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Konferencja miejska</b><span>Plakat i program wydarzenia</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
+<a class="frame" href="koncepcje/kancelaria.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/kancelaria.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Kancelaria prawna</b><span>stonowana, zaufanie, typografia szeryfowa</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
+<a class="frame" href="koncepcje/serwis.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/serwis.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Serwis komputerowy</b><span>cennik, szybki kontakt, status zgłoszenia</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
+<a class="frame" href="koncepcje/gabinet.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/gabinet.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Gabinet fizjoterapii</b><span>jasna, spokojna, rezerwacja wizyt</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
+<a class="frame" href="koncepcje/eventy.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/eventy.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Dekoracje i eventy</b><span>duże zdjęcia, formularz z datą i liczbą gości</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
+<a class="frame" href="koncepcje/remonty.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/remonty.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Firma remontowa</b><span>telefon na wierzchu, przed/po, liczby</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
+<a class="frame" href="koncepcje/restauracja.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/restauracja.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Restauracja</b><span>ciemna, klimatyczna, menu i rezerwacja stolika</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
+<a class="frame" href="koncepcje/ksiegowosc.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/ksiegowosc.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Biuro rachunkowe</b><span>kalkulator ceny, pakiety, bezpłatna wycena</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
+<a class="frame" href="koncepcje/fryzjer.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/fryzjer.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Salon fryzjerski</b><span>elegancka, cennik, rezerwacja online</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
+<a class="frame" href="koncepcje/jezyki.html">
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+  <img src="koncepcje/img/jezyki.png" alt="" loading="lazy" decoding="async" width="1280" height="800">
+  <span class="frame-copy"><b>Szkoła językowa</b><span>energiczna, test poziomujący, oferta kursów</span><strong>Otwórz podgląd <span aria-hidden="true">→</span></strong></span>
+</a>
 </div>
 </div>
 
@@ -431,15 +509,75 @@ nav .links a.offer-en{margin-left:4px;border:1px solid rgba(255,255,255,.2);padd
 
 <footer class="dark"><div class="wrap"><span>© 2026 Jacek Grodnicki</span><span>IT · automatyzacja · strony · 3D</span></div><div class="wrap" style="margin-top:8px;font-size:12px"><span>Serwer zapisuje krótkie logi techniczne bez adresu IP (przez 14 dni). <a href="https://3en4all.com/prywatnosc.html" style="color:var(--d-acc)">Prywatność</a></span></div></footer>
 
-<dialog id="d" aria-label="Podgląd koncepcji strony"><button class="x" type="button" aria-label="Zamknij">×</button><iframe title="Podgląd koncepcji"></iframe></dialog>
+<dialog id="d" aria-labelledby="preview-title">
+  <div class="preview-tools">
+    <strong class="preview-title" id="preview-title">Podgląd strony</strong>
+    <div class="preview-modes" role="group" aria-label="Szerokość podglądu">
+      <button type="button" data-device="desktop" aria-pressed="false">Komputer</button>
+      <button type="button" data-device="phone" aria-pressed="false">Telefon</button>
+    </div>
+    <a class="preview-tab" target="_blank" rel="noopener">Otwórz w nowej karcie ↗</a>
+    <button class="preview-close" type="button" autofocus>Zamknij</button>
+  </div>
+  <div class="preview-stage"><iframe title="Podgląd strony"></iframe></div>
+</dialog>
 <dialog id="m3d" aria-label="Model 3D produktu"><button class="x" type="button" aria-label="Zamknij">×</button><div class="v3d"><span class="st">Ładowanie modelu 3D…</span></div></dialog>
 <dialog id="lb" aria-label="Powiększony zrzut ekranu"><button class="x" type="button" aria-label="Zamknij">×</button><img alt=""></dialog>
 <script>
-const d=document.getElementById('d'),dFrame=d.querySelector('iframe'),lbImg=lb.querySelector('img');
-document.querySelectorAll('.frame').forEach(f=>f.onclick=()=>{dFrame.src=f.dataset.src;d.showModal()});
-d.querySelector('.x').onclick=()=>d.close();
-d.onclick=e=>{if(e.target===d)d.close()};
-d.addEventListener('close',()=>{dFrame.src=''});
+const preview = document.getElementById('d');
+const previewFrame = preview.querySelector('iframe');
+const previewStage = preview.querySelector('.preview-stage');
+const previewTitle = preview.querySelector('.preview-title');
+const previewTab = preview.querySelector('.preview-tab');
+const previewModes = preview.querySelectorAll('[data-device]');
+const lb = document.getElementById('lb');
+const lbImg = lb.querySelector('img');
+let previewDevice = 'desktop';
+
+function sizePreview() {
+  const {clientWidth, clientHeight} = previewStage;
+  if (!clientWidth) return;
+  const width = previewDevice === 'phone' ? Math.min(390, clientWidth) : Math.max(1024, clientWidth);
+  const scale = clientWidth / Math.max(width, clientWidth);
+  previewFrame.style.width = width + 'px';
+  previewFrame.style.height = Math.ceil(clientHeight / scale) + 'px';
+  previewFrame.style.transform = 'translateX(-50%) scale(' + scale + ')';
+}
+
+function selectPreviewDevice(device) {
+  previewDevice = device;
+  previewModes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.device === device)));
+  sizePreview();
+}
+
+previewModes.forEach(button => button.addEventListener('click', () => selectPreviewDevice(button.dataset.device)));
+new ResizeObserver(sizePreview).observe(previewStage);
+document.querySelector('.gallery').addEventListener('click', event => {
+  const card = event.target.closest('a.frame');
+  if (!card || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+      event.shiftKey || event.altKey || typeof preview.showModal !== 'function') return;
+  event.preventDefault();
+  const title = card.querySelector('b').textContent;
+  previewTitle.textContent = title;
+  previewFrame.title = 'Podgląd strony · ' + title;
+  previewTab.href = card.href;
+  previewFrame.src = card.href;
+  preview.showModal();
+  selectPreviewDevice(matchMedia('(max-width: 700px)').matches ? 'phone' : 'desktop');
+});
+preview.querySelector('.preview-close').addEventListener('click', () => preview.close());
+preview.addEventListener('click', event => { if (event.target === preview) preview.close(); });
+previewFrame.addEventListener('load', () => {
+  previewFrame.contentDocument?.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && preview.open) {
+      event.preventDefault();
+      preview.close();
+    }
+  });
+});
+preview.addEventListener('close', () => {
+  if (!preview.open) previewFrame.removeAttribute('src');
+});
 // powiększanie zrzutów: klik albo Enter, zamyka klik lub Esc
 document.querySelectorAll('.shot').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');const o=()=>{lbImg.src=i.src;lbImg.alt=i.alt;lb.showModal()};i.onclick=o;i.onkeydown=e=>{if(e.key==='Enter')o()}});
 lb.querySelector('.x').onclick=()=>lb.close();
