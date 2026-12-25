@@ -195,7 +195,7 @@ dialog{border:0;padding:0;background:none;max-width:95vw}
 #d .preview-heading{display:flex;flex:1 1 200px;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 4px}
 #d .preview-title{font-size:15px}
 #d .preview-count{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
-#d :is(.preview-modes,.preview-nav){display:flex;gap:4px}
+#d :is(.preview-modes,.preview-nav,.preview-pricing){display:flex;gap:4px}
 #d :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
 #d button[aria-pressed="true"]{border-color:var(--acc-ink);color:var(--acc-ink);font-weight:700}
 #d :is(button,a):hover{text-decoration:underline}
@@ -203,6 +203,7 @@ dialog{border:0;padding:0;background:none;max-width:95vw}
 #d .preview-share-url{flex:1 1 240px;min-width:0;font-size:13px}
 #d .preview-share-status{color:var(--mute);font-size:13px}
 #d .preview-share-status:empty{position:absolute}
+#d .preview-pricing{flex-wrap:wrap}
 #d .preview-quote{border-color:var(--acc-ink);color:var(--acc-ink);font-weight:700}
 #d .preview-thumbs{display:flex;gap:8px;grid-row:2;overflow:auto;padding:8px 12px;border-bottom:1px solid var(--line)}
 #d .preview-thumbs button{display:grid;flex:0 0 104px;gap:3px;justify-items:stretch;align-content:start;padding:4px;text-align:left;white-space:normal}
@@ -402,13 +403,17 @@ nav .links a.offer-en{margin-left:4px;border:1px solid rgba(255,255,255,.2);padd
 <div><dl><dt>Problem</dt><dd>W małym biurze faktury, zamówienia, CV i spam trafiają do jednej skrzynki; łatwo przeoczyć termin albo zapłacić dwa razy.</dd>
 <dt>Rozwiązanie</dt><dd>Faktury: kwoty liczone w groszach, wykrywanie duplikatów, osobne sumy dla walut, zmiana numeru konta do sprawdzenia. Mail o wpłacie nie jest dowodem zapłaty. Spam dostaje etykietę zamiast usunięcia. Ochrona przed niebezpiecznymi załącznikami i prompt injection.</dd>
 <dt>Sprawdzenie</dt><dd>17 fikcyjnych wiadomości, przebieg lokalnej symulacji zakończony powodzeniem, wszystkie decyzje zgodne z oczekiwanymi (np. 1698 PLN i 29 EUR liczone osobno). Workflow nieaktywny, bez połączeń z prawdziwą pocztą i modelami.</dd></dl>
-<p style="margin-top:20px"><a class="btn" href="p/officeAi/">Zobacz prezentację</a></p></div>
+<div class="offer-actions">
+  <a class="btn" href="services/officeSample.html">Przetestuj import faktur do Excela</a>
+  <a class="btn ghost" href="p/officeAi/">Zobacz prezentację</a>
+</div></div>
 </div>
 </div>
 
 <div class="sub" id="r-strony">
 <h3>Przykładowe strony internetowe</h3>
 <p>Otwórz makietę i zobacz, jak układ wygląda na komputerze i telefonie. Firmy, ceny i dane w przykładach są fikcyjne.</p>
+<div class="offer-actions"><a class="btn ghost" href="services/websites.html#configurator">Oblicz cenę strony</a></div>
 <div class="gallery-filters" role="group" aria-label="Filtry galerii" hidden>
   <label>Branża
     <select class="gallery-industry">
@@ -589,7 +594,10 @@ nav .links a.offer-en{margin-left:4px;border:1px solid rgba(255,255,255,.2);padd
       <button class="preview-list-toggle" type="button" aria-expanded="false" aria-controls="preview-thumbs">Miniatury</button>
       <button class="preview-share" type="button">Skopiuj link</button>
       <a class="preview-tab" target="_blank" rel="noopener">Otwórz w nowej karcie ↗</a>
-      <a class="preview-quote" href="services/quote.html?service=websites">Chcę stronę w tym stylu</a>
+      <div class="preview-pricing">
+        <a class="preview-price" href="services/websites.html#configurator">Oblicz cenę</a>
+        <a class="preview-quote" href="services/quote.html?service=websites">Chcę stronę w tym stylu</a>
+      </div>
       <button class="preview-fullscreen" type="button">Pełny ekran</button>
       <button class="preview-close" type="button" autofocus>Zamknij</button>
       <input class="preview-share-url" type="url" aria-label="Link do makiety" readonly hidden>
@@ -623,6 +631,7 @@ const previewTab = preview.querySelector('.preview-tab');
 const previewPrev = preview.querySelector('.preview-prev');
 const previewNext = preview.querySelector('.preview-next');
 const previewFullscreen = preview.querySelector('.preview-fullscreen');
+const previewPrice = preview.querySelector('.preview-price');
 const previewQuote = preview.querySelector('.preview-quote');
 const previewListToggle = preview.querySelector('.preview-list-toggle');
 const previewThumbs = preview.querySelector('.preview-thumbs');
@@ -718,12 +727,16 @@ function showPreview(index) {
     comparisonFrame.title = 'Widok telefonu · ' + title;
     if (comparisonFrame.src !== card.href) comparisonFrame.src = card.href;
   }
+  const slug = cardSlug(card);
+  const priceUrl = new URL(previewPrice.href);
+  priceUrl.searchParams.set('makieta', slug);
+  previewPrice.href = priceUrl.href;
   const quoteUrl = new URL(previewQuote.getAttribute('href'), location.href);
   quoteUrl.searchParams.set('makieta', title);
   previewQuote.href = quoteUrl.href;
   const shareUrl = new URL(location.href);
   shareUrl.search = '';
-  shareUrl.searchParams.set('makieta', cardSlug(card));
+  shareUrl.searchParams.set('makieta', slug);
   shareUrl.hash = 'r-strony';
   previewShareUrl.value = shareUrl.href;
   previewShareUrl.hidden = true;

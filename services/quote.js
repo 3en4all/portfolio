@@ -12,15 +12,39 @@
   const params = new URLSearchParams(location.search);
   const preset = params.get('service');
   const referenceNote = document.getElementById('quote-reference');
+  const languageLink = document.querySelector('.lang');
+  const languageUrl = new URL(languageLink.href);
+  const estimate = preset === 'websites' ? window.websiteEstimate?.read(params, en) : null;
   const example = preset === 'websites' ? params.get('makieta')?.trim().slice(0, 120) : '';
-  const reference = example ? (en ? 'Reference layout: ' : 'Układ referencyjny: ') + example : '';
+  const reference = estimate?.summary || (example ? (en ? 'Reference layout: ' : 'Układ referencyjny: ') + example : '');
+  const selection = new URLSearchParams();
+  if (example) selection.set('makieta', example);
+  if (estimate) {
+    for (const key of ['scope', 'form', 'gallery', 'map', 'cms', 'bilingual', 'integration']) {
+      if (params.has(key)) selection.set(key, params.get(key));
+    }
+  }
   if (preset && Array.from(service.options).some(option => option.value === preset)) service.value = preset;
   if (reference) {
-    referenceNote.textContent = reference;
-    const showReference = () => { referenceNote.hidden = service.value !== 'websites'; };
-    showReference();
-    service.addEventListener('change', showReference);
+    for (const line of reference.split('\n')) {
+      if (referenceNote.hasChildNodes()) referenceNote.append(document.createElement('br'));
+      referenceNote.append(line);
+    }
+    if (estimate) {
+      const edit = document.createElement('a');
+      edit.href = (en ? 'websitesEn.html?' : 'websites.html?') + selection + '#configurator';
+      edit.textContent = en ? 'Edit website options' : 'Zmień ustawienia strony';
+      referenceNote.append(document.createElement('br'), edit);
+    }
   }
+  function updateService() {
+    referenceNote.hidden = !reference || service.value !== 'websites';
+    languageUrl.search = service.value === 'websites' ? selection.toString() : '';
+    if (service.value) languageUrl.searchParams.set('service', service.value);
+    languageLink.href = languageUrl.href;
+  }
+  updateService();
+  service.addEventListener('change', updateService);
   document.getElementById('generate').disabled = false;
   form.addEventListener('submit', event => {
     event.preventDefault();
