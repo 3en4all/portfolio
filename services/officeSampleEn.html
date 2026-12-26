@@ -1,8 +1,82 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Process five sample emails, spot a duplicate invoice and download an Excel-ready CSV."><title>Import emailed invoices into Excel – Office AI demo | 3EN4ALL</title><link rel="stylesheet" href="styles.css"><script src="theme.js"></script><script src="officeDemo.js" defer></script><link rel="canonical" href="https://portfolio.3en4all.com/services/officeSampleEn.html"><link rel="alternate" hreflang="en" href="https://portfolio.3en4all.com/services/officeSampleEn.html"><link rel="alternate" hreflang="pl" href="https://portfolio.3en4all.com/services/officeSample.html"><meta property="og:type" content="website"><meta property="og:site_name" content="3EN4ALL"><meta property="og:locale" content="en_GB"><meta property="og:title" content="Import emailed invoices into Excel – Office AI demo | 3EN4ALL"><meta property="og:description" content="Process five sample emails, spot a duplicate invoice and download an Excel-ready CSV."><meta property="og:url" content="https://portfolio.3en4all.com/services/officeSampleEn.html"><meta property="og:image" content="https://portfolio.3en4all.com/services/assets/office.webp"><meta property="og:image:alt" content="Sample Office AI workflow"></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Download an Excel invoice register with a worked example. Enter invoices online, export a CSV or try importing five sample emails to spot a duplicate."><title>Excel invoice register – XLSX template and CSV export | 3EN4ALL</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="invoiceRegister.css"><script src="theme.js"></script><script src="officeDemo.js" defer></script><script src="invoiceRegister.js" defer></script><link rel="canonical" href="https://portfolio.3en4all.com/services/officeSampleEn.html"><link rel="alternate" hreflang="en" href="https://portfolio.3en4all.com/services/officeSampleEn.html"><link rel="alternate" hreflang="pl" href="https://portfolio.3en4all.com/services/officeSample.html"><meta property="og:type" content="website"><meta property="og:site_name" content="3EN4ALL"><meta property="og:locale" content="en_GB"><meta property="og:title" content="Excel invoice register – XLSX template and CSV export | 3EN4ALL"><meta property="og:description" content="Download an Excel invoice register with a worked example. Enter invoices online, export a CSV or try importing five sample emails to spot a duplicate."><meta property="og:url" content="https://portfolio.3en4all.com/services/officeSampleEn.html"><meta property="og:image" content="https://portfolio.3en4all.com/services/assets/office.webp"><meta property="og:image:alt" content="Sample Office AI workflow"></head><body>
 <a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap nav"><a class="brand" href="/" aria-label="Back to portfolio"><svg class="portfolio-mark" viewBox="150 65 155 137" aria-hidden="true"><path d="M212 69 154 169 203 155 223 82ZM243 69 231 117 286 172 301 168ZM286 196 251 161 176 180 171 198Z"/></svg>3EN4ALL</a><nav class="nav-links"><a href="officeEn.html">Back to service</a><a href="officeSample.html" class="lang" hreflang="pl">PL</a><button type="button" class="theme-button" aria-label="Change theme">☀</button></nav></div></header>
-<main id="main"><section class="hero office-demo"><div class="wrap"><p class="kicker">Office AI · interactive demonstration</p><h1>From emailed invoices to an Excel register</h1><p class="lead">Select a fictional message, inspect the sample invoice and run a demonstration import. See how the register separates valid entries, duplicates and exceptions.</p>
+<main id="main"><section class="hero office-demo"><div class="wrap">
+<p class="kicker">Office AI · template and demo</p>
+<h1>Excel invoice register</h1>
+<p class="lead">Download a blank register and a worked example in one XLSX file. You can also enter invoices in your browser and export them as a CSV.</p>
+<div class="actions register-links">
+  <a class="button" href="invoiceRegisterEn.xlsx" download>Download XLSX template</a>
+  <a class="button secondary" href="#register">Open online register</a>
+</div>
+<h2 class="import-title">Import emailed invoices into Excel</h2>
+<p class="import-intro">Select a message to see its contents. Process all five emails to see how the demo flags a duplicate and an item for manual review.</p>
 <div class="office-workspace"><section class="office-inbox" aria-labelledby="inbox-title"><h2 id="inbox-title">Inbox — 5 messages</h2><div id="messages" class="office-messages"></div></section><section class="office-source" aria-labelledby="source-title"><h2 id="source-title">Input preview</h2><article id="invoice" class="invoice-paper" aria-live="polite"></article></section></div>
 <div class="office-action"><button type="button" id="run-demo" class="button" disabled>Process 5 messages</button><p class="mini">The example runs entirely in this browser on fictional data. It simulates data extraction and checks. It does not connect to email, accounting software or AI services.</p></div>
 <section class="office-result quote-panel" id="office-output" aria-labelledby="output-title"><h2 id="output-title">Result for Excel</h2><p id="run-status" role="status">Run the import to display the register.</p><div id="result-content" hidden><div id="result-stats" class="office-stats"></div><div class="office-table" tabindex="0" role="region" aria-label="Result for Excel"><table><thead><tr><th>Item</th><th>Amount to review</th><th>Currency</th><th>Status</th></tr></thead><tbody id="result-rows"></tbody></table></div><div class="actions"><button type="button" class="button secondary" id="download-demo">Download CSV for Excel</button><a class="button" href="quoteEn.html?service=office">Request a quote</a></div></div></section>
+<section class="quote-panel invoice-register" id="register" aria-labelledby="register-title">
+  <h2 id="register-title">Online invoice register</h2>
+  <p>Entries stay in this tab’s memory. Download a CSV before refreshing, switching languages or leaving the page.</p>
+  <div class="register-sample">
+    <button class="button secondary" id="use-sample" type="button" aria-describedby="sample-note">Load sample data</button>
+    <p class="mini" id="sample-note">You can load the five sample messages only when the register is empty.</p>
+  </div>
+  <form id="invoice-form" method="dialog" autocomplete="off">
+    <div class="register-fields">
+      <div class="quote-field">
+        <label for="register-supplier">Supplier</label>
+        <input id="register-supplier" name="supplier" type="text" maxlength="100" required>
+      </div>
+      <div class="quote-field">
+        <label for="register-invoice">Invoice number</label>
+        <input id="register-invoice" name="invoice" type="text" maxlength="100" required>
+      </div>
+      <div class="quote-field">
+        <label for="register-amount">Gross amount</label>
+        <input id="register-amount" name="amount" type="text" inputmode="decimal" pattern="(?=.*[1-9])[0-9]{1,12}([.,][0-9]{1,2})?" placeholder="0.00" title="Positive amount with up to 12 digits before the decimal point and 2 after" required>
+      </div>
+      <div class="quote-field">
+        <label for="register-currency">Currency</label>
+        <select id="register-currency" name="currency">
+          <option>PLN</option>
+          <option>EUR</option>
+          <option>USD</option>
+        </select>
+      </div>
+      <div class="quote-field">
+        <label for="register-decision">Decision</label>
+        <select id="register-decision" name="decision">
+          <option value="review">Review</option>
+          <option value="accepted">Approve</option>
+          <option value="rejected">Reject</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="button" type="submit">Add invoice</button>
+      <button class="button secondary" type="button" id="cancel-edit" hidden>Cancel edit</button>
+    </div>
+  </form>
+  <p id="register-message" role="status"></p>
+  <div id="register-totals" class="office-stats"></div>
+  <div class="office-table" tabindex="0" role="region" aria-label="Register entries">
+    <table aria-labelledby="register-title">
+      <thead>
+        <tr>
+          <th scope="col">Supplier</th>
+          <th scope="col">Invoice number</th>
+          <th scope="col">Gross amount</th>
+          <th scope="col">Status</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="register-rows"></tbody>
+    </table>
+  </div>
+  <div class="actions">
+    <button class="button" id="register-csv" type="button" disabled>Download register CSV</button>
+    <button class="button secondary" id="clear-register" type="button" disabled>Clear register</button>
+  </div>
+  <p class="mini">The XLSX template is a separate file. To transfer your entries, copy the first five CSV columns without the header and paste them into the blank register starting at B12 (columns B–F).</p>
+</section>
 <div class="actions"><a href="officeEn.html" class="button secondary">Back to service</a><a href="/p/officeAi/" class="download-link">Full Office AI presentation (PL) →</a></div></div></section></main><footer class="footer"><div class="wrap"><span>3EN4ALL</span><a href="indexEn.html">All services</a></div></footer></body></html>

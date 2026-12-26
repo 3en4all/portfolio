@@ -1,0 +1,192 @@
+.hero.office-demo {
+  padding-top: clamp(32px, 5vw, 60px);
+}
+
+.hero.office-demo h1 {
+  font-size: clamp(36px, 5.4vw, 68px);
+  margin-bottom: 16px;
+}
+
+.office-demo .lead {
+  max-width: 760px;
+}
+
+.office-demo .button {
+  font-family: inherit;
+  font-size: 16px;
+  text-align: center;
+}
+
+.office-demo button:not(:disabled) {
+  cursor: pointer;
+}
+
+.invoice-register [hidden] {
+  display: none;
+}
+
+.import-title {
+  margin: clamp(32px, 5vw, 54px) 0 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -.04em;
+}
+
+.import-intro,
+.invoice-register > p {
+  color: var(--muted);
+  max-width: 80ch;
+  margin: 0 0 20px;
+}
+
+.invoice-register {
+  margin: 28px 0;
+  scroll-margin-top: 12px;
+}
+
+.register-sample {
+  display: flex;
+  gap: 10px 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.register-sample .mini {
+  margin: 0;
+  flex: 1 1 260px;
+}
+
+.register-fields {
+  display: grid;
+  grid-template-columns: 1.5fr 1.2fr 1fr .75fr minmax(175px, 1fr);
+  gap: 14px;
+}
+
+.register-fields .quote-field {
+  margin: 0;
+}
+
+.invoice-register .actions {
+  margin-top: 18px;
+}
+
+#register-message {
+  color: var(--ink);
+  font-weight: 600;
+  margin: 14px 0 0;
+}
+
+#register-totals b + span {
+  display: block;
+  margin-top: 10px;
+}
+
+#register-totals b,
+#register-rows td:nth-child(3) {
+  font-variant-numeric: tabular-nums;
+}
+
+#register-rows td {
+  overflow-wrap: anywhere;
+}
+
+#register-rows tr.is-editing {
+  box-shadow: inset 3px 0 var(--accent);
+  background: var(--soft);
+}
+
+#register-rows .accepted {
+  background: #d7f0df;
+  color: #155133;
+}
+
+#register-rows .rejected {
+  background: #e5e5e5;
+  color: #414141;
+}
+
+.register-edit,
+.register-delete {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 8px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.register-edit:disabled,
+.register-delete:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.register-delete {
+  color: var(--accent);
+}
+
+.invoice-register > .mini {
+  margin: 12px 0 0;
+}
+
+@media (min-width: 521px) {
+  .invoice-register table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .invoice-register th:last-child {
+    width: 150px;
+  }
+}
+
+@media (max-width: 960px) {
+  .register-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 521px) and (max-width: 760px) {
+  .invoice-register .office-table :is(th, td) {
+    padding: 8px 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .invoice-register th:last-child {
+    width: 76px;
+  }
+}
+
+@media (max-width: 520px) {
+  #register-rows td:nth-child(4) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .register-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .invoice-register .button,
+  .register-links .button {
+    width: 100%;
+  }
+}
+
+@media print {
+  .register-sample,
+  #invoice-form,
+  #register-rows td:last-child,
+  .invoice-register th:last-child {
+    display: none;
+  }
+}

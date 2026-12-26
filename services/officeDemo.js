@@ -95,5 +95,8 @@
     a.download='officeAiDemo'+(en?'En':'Pl')+'.csv';
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   });
+  window.officeSampleInvoices = items.map(({ supplier, invoice, cents, currency }) => ({
+    supplier, invoice: invoice || '', cents, currency, decision: 'review'
+  }));
   select(0);run.disabled=false;
 })();
