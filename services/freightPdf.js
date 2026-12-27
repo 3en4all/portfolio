@@ -56,6 +56,10 @@ function freightPdf({title, intro, lines}) {
     y += 30;
   }
 
+  return a4Pdf(page);
+}
+
+function a4Pdf(page) {
   // Embed the JPEG as the only page object. All structural strings are ASCII,
   // so their lengths and the binary image length give byte offsets for xref.
   const jpeg = Uint8Array.from(atob(page.toDataURL('image/jpeg', .96).split(',')[1]), c => c.charCodeAt(0));

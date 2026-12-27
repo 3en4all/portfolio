@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF quote generator – price list and QR business card | 3EN4ALL</title>
+<meta name="description" content="Create a quote or price list with your own prices, footer and QR business card. Download a PDF and vCard.">
+<link rel="canonical" href="https://portfolio.3en4all.com/services/offerBuilderEn.html">
+<link rel="alternate" hreflang="pl" href="https://portfolio.3en4all.com/services/offerBuilder.html">
+<link rel="alternate" hreflang="en" href="https://portfolio.3en4all.com/services/offerBuilderEn.html">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="offerBuilder.css">
+<script src="theme.js"></script>
+<script defer src="freightPdf.js"></script>
+<script defer src="qrCode.js"></script>
+<script defer src="offerBuilder.js"></script>
+</head>
+<body class=""><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap nav"><a class="brand" href="/" aria-label="Back to portfolio"><svg class="portfolio-mark" viewBox="150 65 155 137" aria-hidden="true"><path d="M212 69 154 169 203 155 223 82ZM243 69 231 117 286 172 301 168ZM286 196 251 161 176 180 171 198Z"/></svg>3EN4ALL</a><nav class="nav-links" aria-label="Navigation"><a href="indexEn.html#services">Services</a><a class="nav-contact" href="quoteEn.html">Contact</a><a class="lang" href="offerBuilder.html" hreflang="pl">PL</a><button type="button" class="theme-button" aria-label="Change theme">☀</button></nav></div></header>
+<main id="main" class="wrap builder">
+  <p class="kicker">Business tools &nbsp; / &nbsp; PDF + QR</p>
+  <h1>PDF quote generator</h1>
+  <p class="intro">Replace the sample details to create a client quote or a price list. Calculations and QR generation run in your browser.</p>
+  <noscript>Enable JavaScript to create a document.</noscript>
+  <div class="columns">
+    <form id="editor" autocomplete="off" novalidate>
+      <div class="modes">
+        <label><input type="radio" name="mode" value="quote" checked><span>Quote</span></label>
+        <label><input type="radio" name="mode" value="list"><span>Price list</span></label>
+      </div>
+      <div class="tools">
+        <button type="button" id="sample">Load example</button>
+        <button type="button" id="blank">Clear</button>
+        <a href="#preview">Preview ↓</a>
+      </div>
+      <fieldset><legend>01 &nbsp; Document</legend>
+        <div class="pair">
+          <label>Reference<input name="reference" maxlength="24" required></label>
+          <label>Currency<select name="currency"><option>PLN</option><option>EUR</option><option>USD</option><option>GBP</option></select></label>
+          <label>Date<input type="date" name="issued" required></label>
+          <label>Valid until<input type="date" name="until" required></label>
+        </div>
+        <label class="quoteOnly">Prepared for<input name="client" maxlength="58" required></label>
+      </fieldset>
+      <fieldset><legend>02 &nbsp; Items and prices</legend>
+        <div id="rows"></div>
+        <button type="button" id="add">+ Add item</button>
+        <p id="total" role="status"></p>
+        <p class="hint">Up to 8 items. Enter final prices. Switching currencies does not convert amounts.</p>
+      </fieldset>
+      <fieldset><legend>03 &nbsp; QR business card</legend>
+        <label>Company<input name="company" maxlength="50" required></label>
+        <div class="pair">
+          <label>First name<input name="first" maxlength="24" required></label>
+          <label>Last name<input name="last" maxlength="32" required></label>
+          <label>Email<input name="email" type="email" maxlength="64" required></label>
+          <label>Phone<input name="phone" type="tel" maxlength="24" required></label>
+        </div>
+        <label>Website (optional)<input name="url" type="url" maxlength="75" placeholder="https://example.com"></label>
+        <p class="hint">The QR contains the contact details above. Prices and client details stay out of the code.</p>
+      </fieldset>
+      <label>Footer (optional)<textarea name="footer" maxlength="130" rows="2"></textarea></label>
+      <p class="hint">Reloading or switching languages restores the example. Download your document before leaving.</p>
+    </form>
+    <aside id="preview">
+      <div class="bar"><h2>A4 preview</h2><button class="button" id="pdf" disabled>Download PDF</button></div>
+      <p id="errors" role="alert"></p>
+      <canvas id="sheet" width="1785" height="2526" role="img" aria-label="Document preview"></canvas>
+      <div class="tools">
+        <button id="png" disabled>Download QR (PNG)</button>
+        <button id="vcf" disabled>Save contact (.vcf)</button>
+        <a href="#editor">Edit ↑</a>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="footer"><div class="wrap"><span>3EN4ALL · small business services</span><span><a href="onePageEn.html">Service overview</a> · <a href="indexEn.html#cooperation">Working together</a> · <a href="https://3en4all.com/prywatnosc.html">Privacy (PL)</a></span></div></footer></body></html>
