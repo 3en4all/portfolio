@@ -1,0 +1,82 @@
+#roi { overflow-wrap: anywhere; }
+.roi-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: start;
+  margin: 24px 0;
+}
+.roi-grid > * {
+  min-width: 0;
+  padding: clamp(16px, 2.4vw, 32px);
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.roi-grid h3 { margin: 0; font-size: 1.25rem; }
+.roi-grid p { font-size: .92rem; color: var(--muted); margin: 14px 0; }
+.roi-head, .roi-summary dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+.roi-head { flex-wrap: wrap; margin-bottom: 20px; }
+.roi-head button {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.roi-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.roi-grid label { display: grid; align-content: end; min-width: 0; font-size: .95rem; font-weight: 600; }
+.roi-grid label span {
+  display: flex;
+  align-items: center;
+  padding-right: 12px;
+  margin-top: 5px;
+  color: var(--muted);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background: var(--paper);
+}
+.roi-grid input {
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: var(--ink);
+  border: 0;
+  background: transparent;
+}
+.roi-grid input:focus, .roi-grid input[aria-invalid=true] { outline: 2px solid var(--accent); }
+#roi-error { color: var(--accent); font-weight: 600; }
+#roi-error:empty { display: none; }
+.roi-summary { background: var(--soft); font-variant-numeric: tabular-nums; }
+#roi-net {
+  display: block;
+  margin: 14px 0 4px;
+  color: var(--accent);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+.roi-summary dl div { border-top: 1px solid var(--line); padding: 9px 0; }
+.roi-summary dd { margin: 0; text-align: right; font-weight: 700; }
+.roi-summary summary { cursor: pointer; font-weight: 650; }
+.roi-jump { display: none; }
+@media (max-width: 900px) {
+  .roi-jump { display: inline-block; font-weight: 650; padding: 10px 0; }
+  .roi-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .roi-fields { grid-template-columns: 1fr; }
+  .roi-summary dl div { display: block; }
+  .roi-summary dd { text-align: left; }
+}
