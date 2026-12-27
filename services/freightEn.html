@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight quote request – form and LDM calculator | 3EN4ALL</title>
+<meta name="description" content="Prepare a pallet freight quote request. Calculate weight, volume and loading metres, then download a PDF or draft an email.">
+<link rel="canonical" href="https://portfolio.3en4all.com/services/freightEn.html">
+<link rel="alternate" hreflang="pl" href="https://portfolio.3en4all.com/services/freight.html">
+<link rel="alternate" hreflang="en" href="https://portfolio.3en4all.com/services/freightEn.html">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="freight.css">
+<script src="theme.js"></script>
+<script defer src="freightPdf.js"></script>
+<script defer src="freight.js"></script>
+</head>
+<body class=""><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap nav"><a class="brand" href="/" aria-label="Back to portfolio"><svg class="portfolio-mark" viewBox="150 65 155 137" aria-hidden="true"><path d="M212 69 154 169 203 155 223 82ZM243 69 231 117 286 172 301 168ZM286 196 251 161 176 180 171 198Z"/></svg>3EN4ALL</a><nav class="nav-links" aria-label="Navigation"><a href="indexEn.html#services">Services</a><a class="nav-contact" href="#integration">Contact</a><a class="lang" href="freight.html" hreflang="pl">PL</a><button type="button" class="theme-button" aria-label="Change theme">☀</button></nav></div></header>
+<main class="wrap freight" id="main">
+  <p class="kicker">Road freight &nbsp; / &nbsp; Pallets</p>
+  <h1>Freight quote request</h1>
+  <p class="intro">Edit the sample shipment or start with a blank form. Your details stay in this tab until you export them.</p>
+  <noscript>Enable JavaScript to use this form.</noscript>
+  <div class="workspace">
+    <form id="shipment" novalidate autocomplete="off">
+      <div class="toolbar"><h2>Shipment details</h2>
+        <button type="button" id="sample">Load example</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+      <fieldset><legend>01 &nbsp; Route and dates</legend>
+        <div class="route">
+          <label>Pickup location<input name="origin" required maxlength="70"></label>
+          <label>Pickup date<input name="pickup" required type="date"></label>
+          <label>Delivery location<input name="destination" required maxlength="70"></label>
+          <label>Delivery date<input name="delivery" required type="date"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>02 &nbsp; Cargo</legend>
+        <label>Goods description<input name="goods" required maxlength="90"></label>
+        <div class="pair">
+          <label>Pallet count<input name="qty" required inputmode="numeric" maxlength="5"></label>
+          <label>Gross weight per pallet (kg)<input name="weight" required inputmode="decimal" maxlength="8"></label>
+        </div>
+        <p>Dimensions include the goods. All pallets have the same size and weight.</p>
+        <div class="triple">
+          <label>Length (cm)<input name="length" required inputmode="decimal" maxlength="8"></label>
+          <label>Width (cm)<input name="width" required inputmode="decimal" maxlength="8"></label>
+          <label>Height (cm)<input name="height" required inputmode="decimal" maxlength="8"></label>
+        </div>
+      </fieldset>
+      <label>Dispatcher notes (optional)<textarea name="notes" rows="2" maxlength="300"></textarea></label>
+      <p role="alert" id="error"></p>
+    </form>
+    <aside aria-labelledby="preview">
+      <div class="ticket">
+        <p class="kicker" id="preview">Dispatcher preview</p>
+        <div class="journey"><div><strong id="from"></strong><small id="start"></small></div>
+          <svg viewBox="0 0 52 28" width="52" height="28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h9M5 10h6M3 15h8M18 22h-4V3h22v19H25M36 9h8l6 8v5h-4M36 22h4"/><circle cx="21.5" cy="22" r="3.5"/><circle cx="43" cy="22" r="3.5"/></svg>
+          <div><strong id="to"></strong><small id="end"></small></div></div>
+        <div class="metrics" aria-live="polite">
+          <div>Weight<b id="mass"></b>kg</div>
+          <div>Volume<b id="volume"></b>m³</div>
+          <div>Floor space<b id="ldm"></b>LDM</div>
+        </div>
+        <dl id="details"></dl>
+        <details><summary>How is LDM calculated?</summary>
+          <p>We divide the total pallet footprint in m² by a loading width of 2.4 m. This estimate assumes no stacking. The dispatcher must confirm the layout and vehicle.</p>
+        </details>
+        <div class="exports">
+          <button type="button" class="button" id="pdf" disabled>Download PDF</button>
+          <button type="button" class="button secondary" id="copy" disabled>Copy text</button>
+          <a id="email" aria-disabled="true">Draft email ↗</a>
+        </div>
+        <p id="feedback" role="status"></p>
+        <textarea id="manual" hidden readonly aria-label="Text to copy"></textarea>
+        <p>Add the recipient in your email app. This form does not send your request.</p>
+      </div>
+    </aside>
+  </div>
+  <section id="integration">
+    <h2>Want to route requests directly to your dispatcher?</h2>
+    <p>A company website can forward requests through n8n to an inbox, spreadsheet or transport management system. Integration is quoted separately.</p>
+    <div class="actions">
+      <a class="button" href="quoteEn.html?service=automation">Request an integration quote</a>
+      <a href="automationEn.html#roi">Calculate automation ROI</a>
+      <a href="automationEn.html#pricing">n8n packages</a>
+      <a href="../koncepcje/logistics.html">Szlak Cargo mockup (PL) ↗</a>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><span>3EN4ALL · small business services</span><span><a href="onePageEn.html">Service overview</a> · <a href="indexEn.html#cooperation">Working together</a> · <a href="https://3en4all.com/prywatnosc.html">Privacy (PL)</a></span></div></footer></body></html>

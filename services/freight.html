@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zapytanie o transport – formularz i kalkulator LDM | 3EN4ALL</title>
+<meta name="description" content="Przygotuj zapytanie o transport palet. Oblicz masę, objętość i metry ładunkowe, a następnie pobierz PDF lub utwórz szkic e-maila.">
+<link rel="canonical" href="https://portfolio.3en4all.com/services/freight.html">
+<link rel="alternate" hreflang="pl" href="https://portfolio.3en4all.com/services/freight.html">
+<link rel="alternate" hreflang="en" href="https://portfolio.3en4all.com/services/freightEn.html">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="freight.css">
+<script src="theme.js"></script>
+<script defer src="freightPdf.js"></script>
+<script defer src="freight.js"></script>
+</head>
+<body class=""><a class="skip" href="#main">Przejdź do treści</a><header class="masthead"><div class="wrap nav"><a class="brand" href="/" aria-label="Wróć do portfolio"><svg class="portfolio-mark" viewBox="150 65 155 137" aria-hidden="true"><path d="M212 69 154 169 203 155 223 82ZM243 69 231 117 286 172 301 168ZM286 196 251 161 176 180 171 198Z"/></svg>3EN4ALL</a><nav class="nav-links" aria-label="Nawigacja"><a href="index.html#services">Usługi</a><a class="nav-contact" href="#integration">Kontakt</a><a class="lang" href="freightEn.html" hreflang="en">EN</a><button type="button" class="theme-button" aria-label="Zmień motyw">☀</button></nav></div></header>
+<main class="wrap freight" id="main">
+  <p class="kicker">Transport drogowy &nbsp; / &nbsp; Palety</p>
+  <h1>Zapytanie o transport</h1>
+  <p class="intro">Zmień dane przykładowego przewozu lub zacznij od pustego formularza. Dane pozostają w tej karcie do chwili eksportu.</p>
+  <noscript>Włącz JavaScript, aby korzystać z formularza.</noscript>
+  <div class="workspace">
+    <form id="shipment" novalidate autocomplete="off">
+      <div class="toolbar"><h2>Dane przewozu</h2>
+        <button type="button" id="sample">Wstaw przykład</button>
+        <button type="button" id="clear">Wyczyść</button>
+      </div>
+      <fieldset><legend>01 &nbsp; Trasa i terminy</legend>
+        <div class="route">
+          <label>Miejsce załadunku<input name="origin" required maxlength="70"></label>
+          <label>Data załadunku<input name="pickup" required type="date"></label>
+          <label>Miejsce rozładunku<input name="destination" required maxlength="70"></label>
+          <label>Data rozładunku<input name="delivery" required type="date"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>02 &nbsp; Ładunek</legend>
+        <label>Rodzaj towaru<input name="goods" required maxlength="90"></label>
+        <div class="pair">
+          <label>Liczba palet<input name="qty" required inputmode="numeric" maxlength="5"></label>
+          <label>Masa brutto 1 palety (kg)<input name="weight" required inputmode="decimal" maxlength="8"></label>
+        </div>
+        <p>Wymiary jednej palety z towarem. Wszystkie palety mają te same parametry.</p>
+        <div class="triple">
+          <label>Długość (cm)<input name="length" required inputmode="decimal" maxlength="8"></label>
+          <label>Szerokość (cm)<input name="width" required inputmode="decimal" maxlength="8"></label>
+          <label>Wysokość (cm)<input name="height" required inputmode="decimal" maxlength="8"></label>
+        </div>
+      </fieldset>
+      <label>Uwagi dla dyspozytora (opcjonalnie)<textarea name="notes" rows="2" maxlength="300"></textarea></label>
+      <p role="alert" id="error"></p>
+    </form>
+    <aside aria-labelledby="preview">
+      <div class="ticket">
+        <p class="kicker" id="preview">Podgląd dla dyspozytora</p>
+        <div class="journey"><div><strong id="from"></strong><small id="start"></small></div>
+          <svg viewBox="0 0 52 28" width="52" height="28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h9M5 10h6M3 15h8M18 22h-4V3h22v19H25M36 9h8l6 8v5h-4M36 22h4"/><circle cx="21.5" cy="22" r="3.5"/><circle cx="43" cy="22" r="3.5"/></svg>
+          <div><strong id="to"></strong><small id="end"></small></div></div>
+        <div class="metrics" aria-live="polite">
+          <div>Masa<b id="mass"></b>kg</div>
+          <div>Objętość<b id="volume"></b>m³</div>
+          <div>Podłoga<b id="ldm"></b>LDM</div>
+        </div>
+        <dl id="details"></dl>
+        <details><summary>Jak obliczamy LDM?</summary>
+          <p>Sumę powierzchni podstaw palet w m² dzielimy przez 2,4 m szerokości. To szacunek bez piętrowania. Dyspozytor musi potwierdzić układ palet i dobór pojazdu.</p>
+        </details>
+        <div class="exports">
+          <button type="button" class="button" id="pdf" disabled>Pobierz PDF</button>
+          <button type="button" class="button secondary" id="copy" disabled>Kopiuj treść</button>
+          <a id="email" aria-disabled="true">Przygotuj e-mail ↗</a>
+        </div>
+        <p id="feedback" role="status"></p>
+        <textarea id="manual" hidden readonly aria-label="Tekst do skopiowania"></textarea>
+        <p>Adresata dodasz w swojej aplikacji pocztowej. Formularz nie wysyła zapytania.</p>
+      </div>
+    </aside>
+  </div>
+  <section id="integration">
+    <h2>Chcesz przekazywać zapytania prosto do dyspozytora?</h2>
+    <p>Formularz na stronie firmy można połączyć przez n8n z pocztą, arkuszem lub systemem transportowym. Integrację wyceniam osobno.</p>
+    <div class="actions">
+      <a class="button" href="quote.html?service=automation">Wyceń integrację</a>
+      <a href="automation.html#roi">Oblicz zwrot z automatyzacji</a>
+      <a href="automation.html#pricing">Pakiety n8n</a>
+      <a href="../koncepcje/logistics.html">Makieta Szlak Cargo ↗</a>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><span>3EN4ALL · usługi dla małych firm</span><span><a href="onePage.html">Oferta w skrócie</a> · <a href="index.html#cooperation">Zasady współpracy</a> · <a href="https://3en4all.com/prywatnosc.html">Prywatność</a></span></div></footer></body></html>
