@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What AI can I run on my computer? Local LLM selector and costs | 3EN4ALL</title>
+<meta name="description" content="Find a local language model for your RAM and VRAM, check context memory and compare Ollama costs with the cloud. Download a PDF report.">
+<link rel="canonical" href="https://portfolio.3en4all.com/services/localAiEn.html">
+<link rel="alternate" hreflang="pl" href="https://portfolio.3en4all.com/services/localAi.html">
+<link rel="alternate" hreflang="en" href="https://portfolio.3en4all.com/services/localAiEn.html">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="localAi.css">
+<script src="theme.js"></script>
+<script defer src="freightPdf.js?v=c6d9177"></script>
+<script defer src="localAi.js"></script>
+</head>
+<body class=""><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap nav"><a class="brand" href="/" aria-label="Back to portfolio"><svg class="portfolio-mark" viewBox="150 65 155 137" aria-hidden="true"><path d="M212 69 154 169 203 155 223 82ZM243 69 231 117 286 172 301 168ZM286 196 251 161 176 180 171 198Z"/></svg>3EN4ALL</a><nav class="nav-links" aria-label="Navigation"><a href="indexEn.html#services">Services</a><a class="nav-contact" href="quoteEn.html">Contact</a><a class="lang" href="localAi.html" hreflang="pl">PL</a><button type="button" class="theme-button" aria-label="Change theme">☀</button></nav></div></header>
+<main id="main" class="wrap local">
+  <p class="kicker">Local AI &nbsp; / &nbsp; Ollama</p>
+  <h1>What AI can I run on my computer?</h1>
+  <p class="intro">Choose your hardware and task. See which language models fit in memory and compare costs with the cloud. All calculations run in your browser.</p>
+  <div class="actions">
+    <a class="button secondary" href="#costs">Compare costs ↓</a>
+    <button class="button report" disabled>Download PDF report</button>
+    <button id="reset">Reset example</button>
+  </div>
+  <noscript>Enable JavaScript to use the selector.</noscript>
+  <p role="alert" id="load"></p>
+  <section class="layout" id="hardware">
+    <div class="box">
+      <h2>01 &nbsp; Your computer</h2>
+      <form id="machine" autocomplete="off" novalidate>
+        <label>Configuration<select name="preset"></select></label>
+        <div class="pair">
+          <label>Operating system<select name="os"><option>Windows</option><option>Linux</option><option>macOS</option></select></label>
+          <label>Processor<input name="cpu" maxlength="42" required></label>
+          <label>RAM (GiB)<input name="ram" inputmode="numeric" required></label>
+          <label>Free disk (GB)<input name="disk" inputmode="numeric" required></label>
+        </div>
+        <label>Compute mode<select name="mode">
+          <option value="gpu">Dedicated GPU</option>
+          <option value="cpu">CPU only</option>
+          <option value="shared">Apple Silicon · unified memory</option>
+        </select></label>
+        <div class="pair discrete">
+          <label>GPU model<input name="gpu" maxlength="48"></label>
+          <label>VRAM (GiB)<input name="vram" inputmode="numeric"></label>
+        </div>
+        <p class="small">Hardware names and OS label the report. Check <a href="https://docs.ollama.com/gpu" target="_blank" rel="noopener">GPU support in Ollama ↗</a>.</p>
+        <label>Task<select name="task">
+          <option value="chat">Conversation in Polish</option>
+          <option value="docs">Documents and invoices (text)</option>
+          <option value="code">Programming</option>
+          <option value="auto">Classification and n8n automation</option>
+        </select></label>
+        <label>Context (input and output tokens)<select name="context">
+          <option value="2048">2 048</option><option value="4096" selected>4 096</option><option value="8192">8 192</option><option value="16384">16 384</option><option value="32768">32 768</option>
+        </select></label>
+        <label>Compare with a second computer<select name="compare"></select></label>
+        <p role="alert" id="hardwareError"></p>
+      </form>
+    </div>
+    <div class="result">
+      <div class="box highlight" id="pick" aria-live="polite"></div>
+      <div id="comparison"></div>
+      <details>
+        <summary>How do recommendations work?</summary>
+        <p>Estimate for one session. We convert the download to GiB and add FP16 KV cache and 1 GiB for compute. KV bytes = tokens × layers × KV heads × head dimension × 4. We reserve 4 GiB RAM for the OS and 1 GiB VRAM for display. Dedicated GPU use also assumes at least 8 GiB RAM. Disk allowance includes 1 GB extra.</p>
+        <p>Ranking uses task fit, compute mode and model size. Full GPU placement comes before CPU within a task group. We do not add RAM and VRAM together. Partial GPU offload may change the result. Scans require OCR first.</p>
+        <p>After starting, check <code>ollama ps</code>. Set context in the Ollama session with <code id="ctxCommand"></code>. <a href="https://docs.ollama.com/context-length">Documentation ↗</a></p>
+      </details>
+      <a href="#models">See models ↓</a>
+    </div>
+  </section>
+  <section id="models">
+    <h2>02 &nbsp; Language models</h2>
+    <p id="catalog" class="small"></p>
+    <div id="cards"></div>
+    <button class="button secondary" id="more" hidden aria-expanded="false" aria-controls="cards"></button>
+  </section>
+  <section id="costs">
+    <h2>03 &nbsp; Local AI or cloud?</h2>
+    <p>Illustrative figures in PLN. Enter your own power, runtime and costs for the same workload. For a flat subscription, enter 0 for the per-request charge.</p>
+    <div class="layout">
+      <form id="budget" class="box" autocomplete="off" novalidate>
+        <div class="pair">
+          <label>Monthly requests<input name="requests" inputmode="numeric" value="1000"></label>
+          <label>Seconds per request<input name="seconds" inputmode="decimal" value="36"></label>
+          <label>Computer power (W)<input name="watts" inputmode="decimal" value="250"></label>
+          <label>Electricity (PLN/kWh)<input name="kwh" inputmode="decimal" value="1.20"></label>
+          <label>Cloud (PLN/request)<input name="requestFee" inputmode="decimal" value="0.05"></label>
+          <label>Cloud plan (PLN/month)<input name="plan" inputmode="decimal" value="50"></label>
+          <label>Local upkeep (PLN/month)<input name="maintenance" inputmode="decimal" value="0"></label>
+          <label>Hardware purchase (PLN)<input name="purchase" inputmode="decimal" value="2400"></label>
+        </div>
+        <p id="costError" role="alert"></p>
+      </form>
+      <div class="box" id="balance" aria-live="polite"></div>
+    </div>
+    <p class="small">Time = requests × seconds. Energy = hours × W / 1000. Local costs include power and upkeep. Cloud costs include subscription and usage. Payback = purchase / positive monthly difference. Assumes constant usage and prices, excluding idle time and resale value.</p>
+    <div class="actions">
+      <button class="button report" disabled>Download PDF report</button>
+      <a class="button secondary" href="quoteEn.html?service=automation">Request a local AI setup</a>
+      <a href="automationEn.html#roi">Automation ROI</a>
+      <a href="../p/officeAi/">Office AI ↗</a>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><span>3EN4ALL · small business services</span><span><a href="onePageEn.html">Service overview</a> · <a href="indexEn.html#cooperation">Working together</a> · <a href="https://3en4all.com/prywatnosc.html">Privacy (PL)</a></span></div></footer></body></html>

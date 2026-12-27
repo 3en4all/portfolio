@@ -1,0 +1,126 @@
+{
+  "checked": "2026-12-27",
+  "source": "https://ollama.com/library/",
+  "models": [
+    {
+      "name": "Qwen3 1.7B",
+      "tag": "qwen3:1.7b",
+      "gb": 1.4,
+      "quant": "Q4_K_M",
+      "layers": 28,
+      "kvHeads": 8,
+      "headDim": 128,
+      "context": 40960,
+      "blob": "3d0b790534fe",
+      "profile": "light"
+    },
+    {
+      "name": "Llama 3.2 3B",
+      "tag": "llama3.2:3b",
+      "gb": 2,
+      "quant": "Q4_K_M",
+      "layers": 28,
+      "kvHeads": 8,
+      "headDim": 128,
+      "context": 131072,
+      "blob": "dde5aa3fc5ff",
+      "profile": "light"
+    },
+    {
+      "name": "Qwen3 4B",
+      "tag": "qwen3:4b",
+      "gb": 2.5,
+      "quant": "Q4_K_M",
+      "layers": 36,
+      "kvHeads": 8,
+      "headDim": 128,
+      "context": 262144,
+      "blob": "3e4cb1417446",
+      "profile": "small"
+    },
+    {
+      "name": "Mistral 7B",
+      "tag": "mistral:7b",
+      "gb": 4.4,
+      "quant": "Q4_K_M",
+      "layers": 32,
+      "kvHeads": 8,
+      "headDim": 128,
+      "context": 32768,
+      "blob": "f5074b1221da",
+      "profile": "general"
+    },
+    {
+      "name": "Qwen2.5 Coder 7B",
+      "tag": "qwen2.5-coder:7b",
+      "gb": 4.7,
+      "quant": "Q4_K_M",
+      "layers": 28,
+      "kvHeads": 4,
+      "headDim": 128,
+      "context": 32768,
+      "blob": "60e05f210007",
+      "profile": "coder"
+    },
+    {
+      "name": "Llama 3.1 8B",
+      "tag": "llama3.1:8b",
+      "gb": 4.9,
+      "quant": "Q4_K_M",
+      "layers": 32,
+      "kvHeads": 8,
+      "headDim": 128,
+      "context": 131072,
+      "blob": "667b0c1932bc",
+      "profile": "general"
+    },
+    {
+      "name": "Qwen3 8B",
+      "tag": "qwen3:8b",
+      "gb": 5.2,
+      "quant": "Q4_K_M",
+      "layers": 36,
+      "kvHeads": 8,
+      "headDim": 128,
+      "context": 40960,
+      "blob": "a3de86cd1c13",
+      "profile": "general"
+    },
+    {
+      "name": "Qwen2.5 Coder 14B",
+      "tag": "qwen2.5-coder:14b",
+      "gb": 9,
+      "quant": "Q4_K_M",
+      "layers": 48,
+      "kvHeads": 8,
+      "headDim": 128,
+      "context": 32768,
+      "blob": "ac9bc7a69dab",
+      "profile": "coder"
+    },
+    {
+      "name": "Qwen3 14B",
+      "tag": "qwen3:14b",
+      "gb": 9.3,
+      "quant": "Q4_K_M",
+      "layers": 40,
+      "kvHeads": 8,
+      "headDim": 128,
+      "context": 40960,
+      "blob": "a8cc1361f314",
+      "profile": "large"
+    },
+    {
+      "name": "Qwen3 32B",
+      "tag": "qwen3:32b",
+      "gb": 20,
+      "quant": "Q4_K_M",
+      "layers": 64,
+      "kvHeads": 8,
+      "headDim": 128,
+      "context": 40960,
+      "blob": "3291abe70f16",
+      "profile": "large"
+    }
+  ]
+}
