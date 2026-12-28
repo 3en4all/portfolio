@@ -9,10 +9,10 @@
 <link rel="alternate" hreflang="pl" href="https://portfolio.3en4all.com/services/localAi.html">
 <link rel="alternate" hreflang="en" href="https://portfolio.3en4all.com/services/localAiEn.html">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="localAi.css">
+<link rel="stylesheet" href="localAi.css?v=3">
 <script src="theme.js"></script>
 <script defer src="freightPdf.js?v=c6d9177"></script>
-<script defer src="localAi.js"></script>
+<script defer src="localAi.js?v=3"></script>
 </head>
 <body class=""><a class="skip" href="#main">Przejdź do treści</a><header class="masthead"><div class="wrap nav"><a class="brand" href="/" aria-label="Wróć do portfolio"><svg class="portfolio-mark" viewBox="150 65 155 137" aria-hidden="true"><path d="M212 69 154 169 203 155 223 82ZM243 69 231 117 286 172 301 168ZM286 196 251 161 176 180 171 198Z"/></svg>3EN4ALL</a><nav class="nav-links" aria-label="Nawigacja"><a href="index.html#services">Usługi</a><a class="nav-contact" href="quote.html">Kontakt</a><a class="lang" href="localAiEn.html" hreflang="en">EN</a><button type="button" class="theme-button" aria-label="Zmień motyw">☀</button></nav></div></header>
 <main id="main" class="wrap local">
@@ -78,8 +78,33 @@
     <div id="cards"></div>
     <button class="button secondary" id="more" hidden aria-expanded="false" aria-controls="cards"></button>
   </section>
+  <section id="lab" hidden>
+    <h2>03 &nbsp; Wydajność i dobór sprzętu</h2>
+    <p class="small">Porównaj modele dla komputera A. Wyniki szybkości dotyczą generowania tekstu, bez wczytania modelu i analizy pytania.</p>
+    <div id="leaders"></div>
+    <div class="actions">
+      <label>Długość odpowiedzi<select id="length"><option>128</option><option selected>256</option><option>512</option><option>1024</option></select></label>
+      <button id="suggest" class="button secondary">Przywróć propozycje</button>
+    </div>
+    <div id="benchGrid"></div>
+    <p class="small" id="sources"></p>
+    <div class="box highlight">
+      <h3>Czy warto zmienić sprzęt?</h3>
+      <label>Model docelowy<select id="target"></select></label>
+      <p id="upgrade" aria-live="polite"></p>
+      <p class="small">Progi pamięci są szacunkowe. Przed zakupem sprawdź zgodność sprzętu, zasilanie i możliwość rozbudowy.</p>
+      <details><summary>Jak uruchomić wybrany model</summary><div id="steps"></div></details>
+      <details><summary>Wczytaj własny pomiar Ollama</summary>
+        <p>Wklej ostatni obiekt JSON z <a href="https://docs.ollama.com/api/generate">Ollama /api/generate</a> dla komputera A i bieżącego kontekstu. Wystarczą pola model, eval_count i eval_duration (ns). Dane pozostają w tej karcie do zmiany sprzętu, kontekstu lub resetu.</p>
+        <label>Wynik JSON<textarea id="sample" rows="3" maxlength="200000" autocomplete="off"></textarea></label>
+        <button id="importSample">Dodaj pomiar</button>
+        <button id="clearSample">Usuń pomiary</button>
+        <p id="sampleStatus" role="status"></p>
+      </details>
+    </div>
+  </section>
   <section id="costs">
-    <h2>03 &nbsp; Lokalne AI czy chmura?</h2>
+    <h2>04 &nbsp; Lokalne AI czy chmura?</h2>
     <p>Dane przykładowe w PLN. Wpisz własny pobór mocy, czas pracy i koszty dla tej samej liczby zapytań. Dla abonamentu bez dopłat wpisz 0 w koszcie zapytania.</p>
     <div class="layout">
       <form id="budget" class="box" autocomplete="off" novalidate>

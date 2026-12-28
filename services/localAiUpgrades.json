@@ -1,0 +1,8 @@
+{
+  "ramGiB":[8,12,16,24,32,48,64,96,128],
+  "vramGiB":[6,8,10,12,16,20,24,32,48,64,96],
+  "gpuHostGiB":8,
+  "systemReserveGiB":4,
+  "displayReserveGiB":1,
+  "diskReserveGB":1
+}

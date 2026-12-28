@@ -9,10 +9,10 @@
 <link rel="alternate" hreflang="pl" href="https://portfolio.3en4all.com/services/localAi.html">
 <link rel="alternate" hreflang="en" href="https://portfolio.3en4all.com/services/localAiEn.html">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="localAi.css">
+<link rel="stylesheet" href="localAi.css?v=3">
 <script src="theme.js"></script>
 <script defer src="freightPdf.js?v=c6d9177"></script>
-<script defer src="localAi.js"></script>
+<script defer src="localAi.js?v=3"></script>
 </head>
 <body class=""><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap nav"><a class="brand" href="/" aria-label="Back to portfolio"><svg class="portfolio-mark" viewBox="150 65 155 137" aria-hidden="true"><path d="M212 69 154 169 203 155 223 82ZM243 69 231 117 286 172 301 168ZM286 196 251 161 176 180 171 198Z"/></svg>3EN4ALL</a><nav class="nav-links" aria-label="Navigation"><a href="indexEn.html#services">Services</a><a class="nav-contact" href="quoteEn.html">Contact</a><a class="lang" href="localAi.html" hreflang="pl">PL</a><button type="button" class="theme-button" aria-label="Change theme">☀</button></nav></div></header>
 <main id="main" class="wrap local">
@@ -78,8 +78,33 @@
     <div id="cards"></div>
     <button class="button secondary" id="more" hidden aria-expanded="false" aria-controls="cards"></button>
   </section>
+  <section id="lab" hidden>
+    <h2>03 &nbsp; Performance and hardware planning</h2>
+    <p class="small">Compare models on computer A. Generation times exclude model loading and prompt processing.</p>
+    <div id="leaders"></div>
+    <div class="actions">
+      <label>Output length<select id="length"><option>128</option><option selected>256</option><option>512</option><option>1024</option></select></label>
+      <button id="suggest" class="button secondary">Restore suggestions</button>
+    </div>
+    <div id="benchGrid"></div>
+    <p class="small" id="sources"></p>
+    <div class="box highlight">
+      <h3>Is an upgrade worthwhile?</h3>
+      <label>Target model<select id="target"></select></label>
+      <p id="upgrade" aria-live="polite"></p>
+      <p class="small">Memory thresholds are estimates. Check compatibility, power requirements and upgrade options before buying.</p>
+      <details><summary>Run the selected model</summary><div id="steps"></div></details>
+      <details><summary>Import an Ollama measurement</summary>
+        <p>Paste the final JSON object from <a href="https://docs.ollama.com/api/generate">Ollama /api/generate</a> for computer A and this context. Only model, eval_count and eval_duration (ns) are needed. Data stays in this tab until hardware or context changes or you reset.</p>
+        <label>Result JSON<textarea id="sample" rows="3" maxlength="200000" autocomplete="off"></textarea></label>
+        <button id="importSample">Add measurement</button>
+        <button id="clearSample">Clear measurements</button>
+        <p id="sampleStatus" role="status"></p>
+      </details>
+    </div>
+  </section>
   <section id="costs">
-    <h2>03 &nbsp; Local AI or cloud?</h2>
+    <h2>04 &nbsp; Local AI or cloud?</h2>
     <p>Illustrative figures in PLN. Enter your own power, runtime and costs for the same workload. For a flat subscription, enter 0 for the per-request charge.</p>
     <div class="layout">
       <form id="budget" class="box" autocomplete="off" novalidate>

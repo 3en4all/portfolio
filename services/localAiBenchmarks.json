@@ -1,0 +1,25 @@
+{
+  "decode": [
+    {"gpu":"NVIDIA RTX 3060","vram":12,"date":"2026-08-29","build":"91f8c9c","context":null,
+     "url":"https://www.fitmyllm.com/reports/rtx-3060-12gb",
+     "rates":{"llama3.1:8b":64.2,"qwen3:8b":62.2}},
+    {"gpu":"NVIDIA RTX 3090","vram":24,"date":"2026-07-31","build":"b10156","context":4096,
+     "url":"https://www.fitmyllm.com/reports/rtx-3090-24gb",
+     "rates":{"llama3.1:8b":145.3,"qwen3:8b":138,"qwen3:14b":81.5}},
+    {"gpu":"NVIDIA RTX 4090","vram":24,"date":"2026-08-01","build":"b10156","context":4096,
+     "url":"https://www.fitmyllm.com/reports/rtx-4090-24gb",
+     "rates":{"llama3.1:8b":170.6,"qwen3:8b":163.3,"qwen3:14b":95.8}}
+  ],
+  "quality": {
+    "url":"https://arxiv.org/pdf/2505.09388",
+    "tables":[14,16,18,20,23],
+    "metrics":{"chat":"IFEval strict","auto":"IFEval strict","docs":"RULER","code":"LiveCodeBench v5"},
+    "scores":{
+      "qwen3:1.7b":{"IFEval strict":68.2,"LiveCodeBench v5":11.6},
+      "qwen3:4b":{"IFEval strict":81.2,"LiveCodeBench v5":21.3,"RULER":{"4096":95.1,"8192":93.6,"16384":91,"32768":87.8}},
+      "qwen3:8b":{"IFEval strict":83,"LiveCodeBench v5":22.8,"RULER":{"4096":96.3,"8192":96,"16384":91.8,"32768":91.2}},
+      "qwen3:14b":{"IFEval strict":84.8,"LiveCodeBench v5":29,"RULER":{"4096":98,"8192":97.8,"16384":96.4,"32768":96.1}},
+      "qwen3:32b":{"IFEval strict":83.2,"LiveCodeBench v5":31.3,"RULER":{"4096":98.4,"8192":96,"16384":96.2,"32768":94.4}}
+    }
+  }
+}

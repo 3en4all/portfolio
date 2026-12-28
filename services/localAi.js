@@ -8,14 +8,7 @@
   const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const hardware = el('machine'), budget = el('budget'), f = hardware.elements;
   const reports = document.querySelectorAll('.report');
-  const presets = [
-    {os:'Windows',cpu:'AMD Ryzen 7',ram:32,disk:100,mode:'gpu',gpu:'NVIDIA RTX 3060',vram:12},
-    {os:'Windows',cpu:'Intel Core i5',ram:8,disk:30,mode:'cpu'},
-    {os:'Linux',cpu:'AMD Ryzen 5',ram:16,disk:60,mode:'cpu'},
-    {os:'Windows',cpu:'Intel Core i7',ram:16,disk:80,mode:'gpu',gpu:'NVIDIA RTX 4060',vram:8},
-    {os:'macOS',cpu:'Apple M2',ram:16,disk:100,mode:'shared'},
-    {os:'Linux',cpu:'AMD Ryzen 9',ram:64,disk:250,mode:'gpu',gpu:'NVIDIA RTX 4090',vram:24}
-  ];
+  let presets=[],benchmarks,limits;
   const priorities = {
     chat:['general','large','small','light','coder'],
     docs:['large','general','small','light','coder'],
@@ -37,10 +30,13 @@
   };
   let catalog, expanded = false, report;
   const describe = h => (h.mode === 'gpu' ? h.gpu+' · '+h.vram+' GiB VRAM' : h.cpu+' · '+(h.mode==='cpu'?'CPU':'Metal'))+' · '+h.ram+' GiB RAM';
-  presets.forEach((p,i) => f.preset.add(new Option(describe(p),i)));
-  f.preset.add(new Option(t('Własna konfiguracja','Custom configuration'),'custom'));
-  f.compare.add(new Option(t('Bez porównania','No comparison'),''));
-  presets.forEach((p,i) => f.compare.add(new Option(describe(p),i)));
+  function setupHardware() {
+    presets.forEach((p,i) => f.preset.add(new Option(describe(p),i)));
+    f.preset.add(new Option(t('Własna konfiguracja','Custom configuration'),'custom'));
+    f.compare.add(new Option(t('Bez porównania','No comparison'),''));
+    presets.forEach((p,i) => f.compare.add(new Option(describe(p),i)));
+    preset(0);
+  }
 
   function preset(i) {
     const p = presets[i];
@@ -78,15 +74,15 @@
     return catalog.models.map(m => {
       const kv = tokens*m.layers*m.kvHeads*m.headDim*4 / 2**30;
       const need = Math.ceil((m.gb*1e9/2**30 + kv + 1)*10)/10;
-      const disk = Math.round((m.gb+1)*10)/10;
-      const fast = h.mode==='gpu' && h.vram>=need+1 && h.ram>=8;
-      const inRam = h.ram>=need+4;
+      const disk = Math.round((m.gb+limits.diskReserveGB)*10)/10;
+      const fast = h.mode==='gpu' && h.vram>=need+limits.displayReserveGiB && h.ram>=limits.gpuHostGiB;
+      const inRam = h.ram>=need+limits.systemReserveGiB;
       const problem = tokens>m.context ? t('Za długi kontekst','Context too long') :
         h.disk<disk ? t('Za mało miejsca na dysku','Insufficient disk space') :
         !fast && !inRam ? t('Za mało pamięci','Insufficient memory') : '';
       const mode = fast ? 'GPU' : h.mode==='shared' ? 'Metal' : 'CPU';
       const status = problem || (mode==='CPU' && h.mode==='gpu' ? t('Tylko w RAM · CPU','RAM fallback · CPU') : mode);
-      const load = need / (fast ? Math.max(1,h.vram-1) : Math.max(1,h.ram-4));
+      const load = need / (fast ? Math.max(1,h.vram-limits.displayReserveGiB) : Math.max(1,h.ram-limits.systemReserveGiB));
       const speed = mode==='CPU' ? (m.gb>=8 ? t('Duże obciążenie procesora','Heavy CPU workload') : t('Wolniejsze generowanie','Slower generation')) :
         load>.85 ? t('Mały zapas pamięci','Little memory headroom') : t('Możliwa akceleracja','Acceleration possible');
       return {...m,kv,need,disk,mode,status,problem,load,speed,priority:order.indexOf(m.profile)};
@@ -101,10 +97,10 @@
     return line(label,value)+'<div class="meter '+(ok?'okbar':'')+'" aria-hidden="true"><span style="width:'+width+'%"></span></div>';
   }
   function memory(h,m) {
-    const ram = m.mode==='GPU' ? 8 : m.need+4;
+    const ram = m.mode==='GPU' ? limits.gpuHostGiB : m.need+limits.systemReserveGiB;
     const gauge = (label,n,max) => bar(label,fmt(n,1)+' / '+fmt(max)+' GiB',n,max,n<=max);
     return gauge(h.mode==='shared'?t('Wspólna pamięć','Unified memory'):'RAM',ram,h.ram)+
-      (h.mode==='gpu' ? gauge(t('VRAM dla pełnego GPU','VRAM for full GPU'),m.need+1,h.vram) : '');
+      (h.mode==='gpu' ? gauge(t('VRAM dla pełnego GPU','VRAM for full GPU'),m.need+limits.displayReserveGiB,h.vram) : '');
   }
   function command(m) {
     return '<div class="command"><code>ollama run '+esc(m.tag)+'</code><button type="button" class="copy">'+t('Kopiuj','Copy')+'</button></div>';
@@ -132,7 +128,7 @@
       return '<article class="model"><strong class="'+(m.problem?'limit':'ok')+'">'+m.status+'</strong>'+
         '<h3>'+esc(m.name)+'</h3><p>'+roles[m.profile]+(m.problem?'':' · '+m.speed)+'</p>'+
         '<p>'+m.quant+' · '+fmt(m.gb)+' GB<br>'+t('Limit kontekstu','Context limit')+' '+fmt(m.context)+'</p>'+
-        '<p>'+t('CPU lub Metal','CPU or Metal')+' ≥ '+fmt(m.need+4,1)+' GiB RAM<br>GPU ≥ '+fmt(m.need+1,1)+' GiB VRAM + 8 GiB RAM<br>'+
+        '<p>'+t('CPU lub Metal','CPU or Metal')+' ≥ '+fmt(m.need+limits.systemReserveGiB,1)+' GiB RAM<br>GPU ≥ '+fmt(m.need+limits.displayReserveGiB,1)+' GiB VRAM + 8 GiB RAM<br>'+
         t('Dysk','Disk')+' ≥ '+fmt(m.disk)+' GB</p>'+
         '<a href="'+url+'/blobs/'+m.blob+'" target="_blank" rel="noopener">'+t('Parametry Ollama','Ollama metadata')+' ↗</a>'+
         '<a href="'+url+'" target="_blank" rel="noopener">'+t('Karta modelu','Model page')+' ↗</a>'+command(m)+'</article>';
@@ -142,6 +138,119 @@
     button.setAttribute('aria-expanded',String(expanded));
     button.textContent=expanded?t('Pokaż trzy modele','Show three models'):t('Pokaż wszystkie modele','Show all models')+' ('+results.length+')';
   }
+  const samples=new Map();
+  let selected, target, analysis;
+  const missing=t('Brak danych','No data');
+  const modelOptions=(items,value,optional=false)=>
+    (optional?'<option value="">'+t('Bez modelu','None')+'</option>':'')+
+    items.map(m=>'<option value="'+m.tag+'"'+(m.tag===value?' selected':'')+'>'+esc(m.name)+'</option>').join('');
+  const rigFor=h=>h.mode==='gpu' && benchmarks.decode.find(r=>r.gpu===h.gpu && r.vram===h.vram);
+  const reference=(rig,m)=>rig && !m.problem && m.mode==='GPU' && m.quant==='Q4_K_M' ? rig.rates[m.tag] : null;
+  const rateText=n=>n ? fmt(n,2)+' tok/s' : missing;
+  const seconds=n=>n ? fmt(+el('length').value/n,2)+' s' : '—';
+  function upgradeFor(h,m,other) {
+    const next=(sizes,n)=>sizes.find(x=>x>=n) || Math.ceil(n);
+    const ram=next(limits.ramGiB,m.need+limits.systemReserveGiB);
+    const vram=next(limits.vramGiB,m.need+limits.displayReserveGiB);
+    if (+f.context.value>m.context) return t('Skróć kontekst do ','Reduce context to ')+fmt(m.context)+t(' tokenów. Zakup pamięci nie zmieni limitu modelu.',' tokens. Extra memory cannot change the model limit.');
+    const notes=[];
+    if(h.disk<m.disk) notes.push(t('Zwolnij ','Free up ')+fmt(m.disk-h.disk,1)+t(' GB na dysku.',' GB of disk space.'));
+    const gpu=h.mode==='gpu';
+    const inRam=h.ram>=m.need+limits.systemReserveGiB;
+    const full=gpu && h.vram>=m.need+limits.displayReserveGiB && h.ram>=limits.gpuHostGiB;
+    if(!inRam && !full) notes.push((h.mode==='shared'?t('Wybierz komputer z pamięcią współdzieloną ','Choose a system with unified memory of '):t('Dla CPU rozważ łącznie ','For CPU use consider a total of '))+ram+' GiB RAM.');
+    if(inRam && gpu && !full) notes.push(t('Model mieści się w RAM. Najpierw przetestuj CPU.','The model fits in RAM. Test CPU execution first.'));
+    if(gpu && !full) {
+      const needs=[];
+      if(h.vram<m.need+limits.displayReserveGiB) needs.push(vram+' GiB VRAM');
+      if(h.ram<limits.gpuHostGiB) needs.push(limits.gpuHostGiB+' GiB RAM');
+      notes.push(t('Dla pełnego GPU rozważ ','For full GPU execution consider ')+needs.join(' + ')+'.');
+    }
+    if(!notes.length) notes.push(t('Pamięć i dysk wystarczą według szacunku. Przed zakupem zmierz szybkość na tym komputerze.','Memory and storage fit the estimate. Measure speed on this computer before buying.'));
+    if(other) {
+      const b=other.results.find(x=>x.tag===m.tag);
+      const a=rigFor(h), nextRig=rigFor(other.pc);
+      const aRate=reference(a,m), bRate=reference(nextRig,b);
+      const comparable=aRate && bRate && a.context && a.context===nextRig.context && a.build===nextRig.build;
+      notes.push('B · '+b.status+' · '+rateText(bRate)+(comparable ? t(' · zmiana szybkości względem A ',' · speed change vs A ')+fmt((bRate/aRate-1)*100,1)+'%':''));
+    }
+    return notes.join('\n');
+  }
+
+  function renderLab(h,items,other) {
+    el('lab').hidden=false;
+    const rig=rigFor(h), q=benchmarks.quality, metric=q.metrics[f.task.value];
+    for(const m of items) {
+      const score=q.scores[m.tag]?.[metric];
+      m.score=metric==='RULER'?score?.[f.context.value]:score;
+      m.ref=reference(rig,m);
+      m.localRate=!m.problem && samples.get(m.tag);
+      m.rate=m.localRate || m.ref;
+    }
+    const fit=items.filter(m=>!m.problem);
+    const fastest=fit.filter(m=>samples.size ? m.localRate : m.rate).sort((a,b)=>b.rate-a.rate)[0];
+    const best=fit.filter(m=>m.score!=null).sort((a,b)=>b.score-a.score)[0];
+    const leaders=[[t('Najszybszy w pomiarach','Fastest measured'),fastest],[t('Zrównoważony','Balanced'),fit[0]],[t('Najwyższy wynik','Highest score')+' · '+metric,best]];
+    el('leaders').innerHTML=leaders.map(([label,m])=>'<div>'+label+'<strong>'+esc(m?.name || missing)+'</strong></div>').join('');
+    const defaults=[...new Set([fastest,fit[0],best,...items].filter(Boolean))].slice(0,3);
+    const chosen=selected || defaults.map(m=>m.tag);
+    const models=chosen.map(tag=>items.find(m=>m.tag===tag));
+    el('benchGrid').innerHTML=models.map((m,i)=>{
+      const options=items.filter(x=>x===m || !chosen.includes(x.tag));
+      return '<article class="model"><label>'+t('Model ','Model ')+(i+1)+'<select data-slot="'+i+'">'+modelOptions(options,m?.tag,i===2)+'</select></label>'+
+        (m?'<strong class="rate">'+rateText(m.rate)+'</strong><p>'+esc(m.status)+' · '+(m.localRate?t('Własny pomiar','Your measurement'):m.ref?'FitMyLLM':t('Bez pomiaru','Unmeasured'))+'</p>'+
+        line(el('length').value+' '+t('tokenów','tokens'),seconds(m.rate))+
+        line(metric,m.score==null?'—':fmt(m.score)+'%')+
+        line(t('Dysk','Disk'),fmt(m.disk)+' GB')+
+        line('CPU / Metal',fmt(m.need+limits.systemReserveGiB,1)+' GiB RAM')+
+        line('GPU',fmt(m.need+limits.displayReserveGiB,1)+' GiB VRAM'):'')+'</article>';
+    }).join('');
+    const link=(url,label)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(label)+' ↗</a>';
+    const sources=[rig,other && rigFor(other.pc)].filter(Boolean);
+    el('sources').innerHTML=(sources.length?[...new Set(sources)].map(r=>link(r.url,'FitMyLLM · '+r.gpu)+' · '+r.date+' · llama.cpp '+r.build+' · '+t('kontekst ','context ')+(r.context || t('niepodany','unspecified'))).join('<br>')+
+      t('. Jeden strumień, Q4_K_M. Wynik referencyjny może się różnić w Ollama i przy innym kontekście.','. Single stream, Q4_K_M. Results may vary in Ollama and with context length.'):
+      t('Brak pomiarów referencyjnych dla tego sprzętu.','No reference measurements for this hardware.'))+
+      '<br>'+link(q.url,'Qwen3 · '+q.tables.join(', '))+' · '+t('Tryb bez rozumowania. IFEval mierzy wykonywanie instrukcji, RULER pracę z kontekstem, LiveCodeBench kod. To wskaźniki pomocnicze. Nie oceniają bezpośrednio polszczyzny, faktur ani wersji Q4.','Non-thinking mode. IFEval tests instructions, RULER context handling and LiveCodeBench coding. These proxies do not directly evaluate Polish, invoices or Q4 builds.')+
+      '<br>'+t('Porównujemy tylko pasujące modele z wynikami. Po imporcie ranking szybkości obejmuje tylko własne pomiary. Wariant zrównoważony stosuje reguły z sekcji 01.','Only fitting models with results compete for speed and score. After import, speed ranking uses only your measurements. Balanced uses the rules in section 01.');
+    const m=items.find(x=>x.tag===target) || items[0];
+    el('target').innerHTML=modelOptions(items,m.tag);
+    const upgrade=upgradeFor(h,m,other);
+    el('upgrade').textContent=upgrade;
+    el('steps').innerHTML=m.problem?esc(m.problem):'<ol><li><a href="https://ollama.com/download">'+t('Zainstaluj Ollama','Install Ollama')+'</a> · '+esc(h.os)+'</li><li>'+t('Uruchom w terminalu','Run in a terminal')+command(m)+'</li><li>'+t('W sesji ustaw kontekst','In the session, set context')+' <code>/set parameter num_ctx '+f.context.value+'</code></li><li>'+t('Wyślij pytanie i sprawdź w drugim terminalu','Send a prompt and check in a second terminal')+' <code>ollama ps</code>.</li></ol>';
+    analysis={models:models.filter(Boolean),metric,m,upgrade,chosen};
+  }
+
+  function clearMeasurements() {
+    samples.clear();
+    el('sample').value='';
+    el('sampleStatus').textContent='';
+  }
+  el('benchGrid').onchange=e=>{
+    const i=+e.target.dataset.slot;
+    selected=analysis.chosen.slice();
+    selected[i]=e.target.value;
+    update();
+    el('benchGrid').querySelectorAll('select')[i].focus();
+  };
+  el('length').onchange=update;
+  el('target').onchange=e=>{target=e.target.value;update();};
+  el('suggest').onclick=()=>{selected=target=null;update();};
+  el('clearSample').onclick=()=>{clearMeasurements();update();};
+  el('importSample').onclick=()=>{
+    try {
+      const {model,eval_count:count,eval_duration:ns}=JSON.parse(el('sample').value);
+      if(!rank(readHardware()).some(m=>m.tag===model && !m.problem) || ![count,ns].every(x=>Number.isSafeInteger(x)&&x>0) ||
+         count>+f.context.value || count*1e9/ns>100000 || count*1e9/ns<.01) throw Error();
+      const rate=count*1e9/ns;
+      selected=null;
+      samples.set(model,rate);
+      el('sampleStatus').textContent=model+' · '+rateText(rate);
+      el('sample').value='';
+      update();
+    } catch {
+      el('sampleStatus').textContent=t('Sprawdź JSON, dopasowanie i tag modelu, liczbę tokenów i czas w ns.','Check JSON, model fit and tag, token count and duration in ns.');
+    }
+  };
   function costs() {
     const values={};
     for (const input of budget.querySelectorAll('input')) {
@@ -215,7 +324,7 @@
     items.slice(0,10).forEach((item,i)=>{
       const y=254+i*19;
       if (i%2===0) box(y-13,19,'#f1f5f4');
-      table([item.name,fmt(item.gb),fmt(item.need+4,1),fmt(item.need+1,1),item.status],y);
+      table([item.name,fmt(item.gb),fmt(item.need+limits.systemReserveGiB,1),fmt(item.need+limits.displayReserveGiB,1),item.status],y);
     });
     text(t('¹ GiB dla CPU / Metal lub pełnego GPU (+ 8 GiB RAM). Szacunki z zapasem. Wszystkie modele Q4_K_M.',
       '¹ GiB for CPU / Metal or full GPU (+ 8 GiB RAM). Estimates include reserves. All models Q4_K_M.'),448,10);
@@ -240,9 +349,22 @@
     text(t('Pierwszy rok z zakupem','Local first year including hardware')+'   '+money(12*c.local+c.purchase),695);
     text(t('Koszty wynikają z podanych założeń. Nie potwierdzają możliwości uruchomienia modelu.',
       'Costs reflect your inputs and do not establish that a model will run.'),720,10);
-    box(746,1,'#aebfbb');
-    text(t('Dane modeli','Model data')+' · ollama.com/library · '+catalog.checked,769,10);
-    text('portfolio.3en4all.com/services/'+t('localAi.html','localAiEn.html'),789,11,36,520,true);
+    const {models,metric,m:goal,upgrade}=analysis;
+    const names=models.map(x=>x.name+' '+(x.localRate?'*':'')+(x.rate?fmt(x.rate,1):'—')+' / '+(x.score==null?'—':fmt(x.score)+'%'));
+    text('tok/s / '+metric+'   ·   '+names.join('   |   '),742,10);
+    const adviceLines=[goal.name+'   ·'];
+    g.font='9px Arial';
+    for (const word of upgrade.split(/\s+/)) {
+      const i=adviceLines.length-1, full=adviceLines[i]+' '+word;
+      if(g.measureText(full).width>510) adviceLines.push(word);
+      else adviceLines[i]=full;
+    }
+    text(adviceLines[0],755,9);
+    text(adviceLines.slice(1).join(' '),767,9);
+    text(t('Szybkość','Speed')+' · FitMyLLM Q4_K_M   /   * Ollama   ·   '+metric+' · Qwen3 (arXiv 2505.09388)',778,9);
+    box(788,1,'#aebfbb');
+    text(t('Dane modeli','Model data')+' · ollama.com/library · '+catalog.checked,805,10);
+    text('portfolio.3en4all.com/services/'+t('localAi.html','localAiEn.html'),823,11,36,520,true);
     const link=document.createElement('a');
     link.href=URL.createObjectURL(a4Pdf(page));
     link.download=t('lokalneAi.pdf','localAi.pdf');
@@ -267,8 +389,10 @@
       const other=pc ? {pc,results:rank(pc)} : null;
       renderPick(h,items,other);
       renderCards(items);
+      renderLab(h,items,other);
       if (c) report={h,items,other,c};
     } else {
+      el('lab').hidden=true;
       for (const id of ['pick','comparison','cards']) el(id).replaceChildren();
       el('more').hidden=true;
     }
@@ -277,6 +401,7 @@
 
   hardware.addEventListener('input',event=>{
     const key=event.target.name;
+    if(!['task','compare'].includes(key)) clearMeasurements();
     if (key==='preset' && f.preset.value!=='custom') preset(+f.preset.value);
     else if (!['context','task','compare'].includes(key)) f.preset.value='custom';
     if (key==='mode' && f.mode.value==='shared') f.os.value='macOS';
@@ -286,6 +411,7 @@
   for (const form of [hardware,budget]) form.addEventListener('submit',e=>e.preventDefault());
   budget.addEventListener('input',update);
   el('reset').onclick=()=>{
+    clearMeasurements();selected=target=null;el('length').value='256';
     hardware.reset();budget.reset();preset(0);expanded=false;update();
   };
   el('more').onclick=()=>{ expanded=!expanded;renderCards(report?.items || rank(readHardware())); };
@@ -302,16 +428,23 @@
     }
   });
   reports.forEach(btn=>btn.onclick=download);
-  preset(0);
-  update();
-  fetch('localAiModels.json').then(response=>{
+  hardware.inert=true;
+  el('reset').disabled=true;
+  reports.forEach(btn=>btn.disabled=true);
+  Promise.all(['Models','Hardware','Benchmarks','Upgrades'].map(async name=>{
+    const response=await fetch('localAi'+name+'.json');
     if (!response.ok) throw Error(response.status);
     return response.json();
-  }).then(data=>{
+  })).then(([data,pcs,tests,rules])=>{
+    if(!pcs.length || !tests.decode.length || !tests.quality.scores || !rules.ramGiB.length || !rules.vramGiB.length) throw Error('data');
+    presets=pcs;benchmarks=tests;limits=rules;
     if (!data.models?.length || !data.models.every(m=>/^[a-z0-9.:-]+$/.test(m.tag) &&
       /^[a-f0-9]+$/.test(m.blob) && roles[m.profile] && [m.gb,m.layers,m.kvHeads,m.headDim,m.context].every(n=>Number.isFinite(n)&&n>0)) ||
       data.source!=='https://ollama.com/library/') throw Error('catalog');
     catalog=data;
+    setupHardware();
+    hardware.inert=false;
+    el('reset').disabled=false;
     el('catalog').textContent=t('Ollama · sprawdzono ','Ollama · checked ')+catalog.checked+
       t('. Rozmiary przybliżone. Modele oceniane osobno. Polecenie pobierze model przy pierwszym uruchomieniu.',
         '. Approximate sizes. Models are evaluated individually. The command downloads the model on first run.');

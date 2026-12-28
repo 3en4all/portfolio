@@ -1,0 +1,12 @@
+[
+  {"os":"Windows","cpu":"AMD Ryzen 7","ram":32,"disk":100,"mode":"gpu","gpu":"NVIDIA RTX 3060","vram":12},
+  {"os":"Windows","cpu":"Intel Core i5","ram":8,"disk":30,"mode":"cpu"},
+  {"os":"Linux","cpu":"AMD Ryzen 5","ram":16,"disk":60,"mode":"cpu"},
+  {"os":"Windows","cpu":"Intel Core i7","ram":16,"disk":80,"mode":"gpu","gpu":"NVIDIA RTX 4060","vram":8},
+  {"os":"macOS","cpu":"Apple M2","ram":16,"disk":100,"mode":"shared"},
+  {"os":"Linux","cpu":"AMD Ryzen 9","ram":64,"disk":250,"mode":"gpu","gpu":"NVIDIA RTX 4090","vram":24},
+  {"os":"Linux","cpu":"AMD Ryzen 9","ram":64,"disk":200,"mode":"gpu","gpu":"NVIDIA RTX 3090","vram":24},
+  {"os":"Windows","cpu":"Intel Core i5-12400","ram":16,"disk":120,"mode":"cpu"},
+  {"os":"Linux","cpu":"AMD Ryzen 7 7700","ram":32,"disk":120,"mode":"cpu"},
+  {"os":"macOS","cpu":"Apple M4","ram":24,"disk":120,"mode":"shared"}
+]
