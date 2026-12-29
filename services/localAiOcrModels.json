@@ -1,0 +1,30 @@
+{
+  "license": "Apache-2.0",
+  "terms": "https://www.apache.org/licenses/LICENSE-2.0",
+  "detector": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det",
+  "languagesUrl": "https://www.paddleocr.ai/v3.1.0/en/version3.x/algorithm/PP-OCRv5/PP-OCRv5_multi_languages.html",
+  "models": [
+    {
+      "id": "latin5-cpu",
+      "name": "PP-OCRv5 Mobile + Latin",
+      "device": "cpu",
+      "gb": 0.0187,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "url": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec"
+    },
+    {
+      "id": "latin5-cuda",
+      "name": "PP-OCRv5 Mobile + Latin",
+      "device": "cuda",
+      "gb": 0.0187,
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "url": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec"
+    }
+  ]
+}

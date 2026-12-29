@@ -5,18 +5,21 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
   const saved={}, catalogs={};
   let mode='llm', result, lastHardware;
   const isStt=()=>mode==='stt';
-  const suffix=()=>isStt()?'Stt':'Tts';
-  const title=()=>isStt()?t('Transkrypcja','Transcription'):t('Synteza mowy','Speech synthesis');
+  const visual=()=>mode==='ocr'||mode==='vision';
+  const ocr=()=>mode==='ocr';
+  const suffix=()=>visual()?(ocr()?'Ocr':'Vision'):isStt()?'Stt':'Tts';
+  const title=()=>visual()?images.title(ocr()):isStt()?t('Transkrypcja','Transcription'):t('Synteza mowy','Speech synthesis');
   const audioLang=()=>el('audioLang').value;
-  const unit=()=>isStt()?t('minutę','minute'):t('1000 znaków','1,000 characters');
+  const unit=()=>visual()?images.unit(ocr()):isStt()?t('minutę','minute'):t('1000 znaków','1,000 characters');
   const link=(url,label)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(label)+' ↗</a>';
   const input=(key,label,value)=>'<label>'+label+'<input autocomplete="off" inputmode="decimal" id="sp'+key+'" value="'+esc(value)+'"></label>';
+  const images=window.createVisualProfile({el,t,fmt,esc,input,link});
   const row=([a,b])=>'<div class="line"><span>'+esc(a)+'</span><strong>'+esc(b)+'</strong></div>';
   const cost=n=>n>0 && n<.01?'< '+money(.01):money(n);
   const seconds=n=>n<.001?'< '+fmt(.001,3)+' s':n<60?fmt(n,3)+' s':n<3600?fmt(n/60)+' min':fmt(n/3600)+' h';
   const current=()=>catalogs[mode].models.find(m=>m.id===el('speechModel').value);
-  const state=()=>saved[mode] ||= {language:pl?'pl':'en',amount:isStt()?60:9000,pace:900,price:1.2,
-    watts:100,fee:isStt()?0.03:0.08,plan:0,purchase:0,maintenance:0};
+  const state=()=>saved[mode] ||= {language:pl?'pl':'en',width:ocr()?2480:1024,height:ocr()?3508:768,lines:30,duration:3,amount:visual()?1000:isStt()?60:9000,pace:900,price:1.2,
+    watts:100,fee:visual()?0.05:isStt()?0.03:0.08,plan:0,purchase:0,maintenance:0};
   function renderOptions() {
     const models=catalogs[mode].models.filter(m=>m.languages.includes(audioLang()));
     el('speechModel').replaceChildren(...models.map(m=>new Option(
@@ -26,16 +29,16 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
   }
   function draw() {
     const a=state();
-    setup.innerHTML='<h2>02 &nbsp; '+title()+'</h2><label>'+t('Język nagrania','Audio language')+
+    setup.innerHTML='<h2>02 &nbsp; '+title()+'</h2><label>'+(visual()?(ocr()?t('Język dokumentu','Document language'):t('Język pytania','Question language')):t('Język nagrania','Audio language'))+
       '<select id="audioLang"><option value="pl">Polski</option><option value="en">English</option></select></label>'+
       '<label>'+t('Model i tryb','Model and mode')+'<select id="speechModel"></select></label>'+
-      '<div class="pair">'+input('amount',isStt()?t('Minuty nagrań / mies.','Audio minutes / month'):t('Znaki / mies.','Characters / month'),a.amount)+
+      (visual()?images.form(ocr(),a):'<div class="pair">'+input('amount',isStt()?t('Minuty nagrań / mies.','Audio minutes / month'):t('Znaki / mies.','Characters / month'),a.amount)+
       (isStt()?'':input('pace',t('Tempo (znaki/min)','Pace (characters/min)'),a.pace))+'</div>'+
       '<p class="small">'+(isStt()?t('Podaj łączny czas wszystkich nagrań.','Use the total duration of all recordings.'):
-      t('Tempo jest przykładowe. Podziel liczbę znaków ze spacjami przez minuty gotowego nagrania.','Pace is illustrative. Divide characters including spaces by minutes of finished audio.'))+'</p>'+
+      t('Tempo jest przykładowe. Podziel liczbę znaków ze spacjami przez minuty gotowego nagrania.','Pace is illustrative. Divide characters including spaces by minutes of finished audio.'))+'</p>')+
       '<div id="speechRef" class="ref"></div><details id="measurement"><summary>'+t('Użyj własnego pomiaru','Use your own measurement')+'</summary>'+
-      '<p class="small">'+t('Wpisz oba czasy dla tego modelu lub pozostaw oba pola puste. Zmiana modelu, języka lub sprzętu usuwa pomiar.','Enter both times for this model or leave both blank. Changing model, language or hardware clears the measurement.')+'</p>'+
-      '<div class="pair">'+input('clip',isStt()?t('Nagranie wejściowe (s)','Input audio (s)'):t('Gotowe nagranie (s)','Output audio (s)'),'')+
+      '<p class="small">'+(visual()?t('Wpisz liczbę stron lub obrazów oraz czas całej próbki. Zmiana profilu, wymiarów lub sprzętu usuwa pomiar.','Enter pages or images and total sample time. Profile, dimension or hardware changes clear the measurement.'):t('Wpisz oba czasy dla tego modelu lub pozostaw oba pola puste. Zmiana modelu, języka lub sprzętu usuwa pomiar.','Enter both times for this model or leave both blank. Changing model, language or hardware clears the measurement.'))+'</p>'+
+      '<div class="pair">'+input('clip',visual()?(ocr()?t('Strony w próbce','Sample pages'):t('Obrazy w próbce','Sample images')):isStt()?t('Nagranie wejściowe (s)','Input audio (s)'):t('Gotowe nagranie (s)','Output audio (s)'),'')+
       input('elapsed',t('Czas obliczeń (s)','Processing time (s)'),'')+'</div></details>'+
       '<p role="alert" id="speechError"></p><div class="sources" id="rights"></div>';
     el('audioLang').value=a.language;
@@ -46,7 +49,7 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
       input('fee',t('Chmura (PLN za ','Cloud (PLN per ')+unit()+')',a.fee)+input('plan',t('Abonament / mies.','Subscription / month'),a.plan)+
       input('maintenance',t('Obsługa lokalna / mies.','Local upkeep / month'),a.maintenance)+input('purchase',t('Zakup sprzętu','Hardware purchase'),a.purchase)+'</div>'+
       '<p id="speechCostError" role="alert"></p></div><div class="box highlight" id="speechResult" aria-live="polite"></div></div>'+
-      '<p class="small">'+t('RTF to czas obliczeń podzielony przez czas nagrania. Wartość poniżej 1 oznacza pracę szybszą od czasu rzeczywistego. Koszt lokalny obejmuje energię i obsługę. Zwrot zakłada stałe użycie i ceny.','RTF is processing time divided by audio duration. Below 1 is faster than real time. Local cost includes energy and upkeep. Payback assumes constant usage and prices.')+'</p>'+
+      '<p class="small">'+(visual()?t('Koszt lokalny obejmuje energię i obsługę. Zwrot zakłada stałe użycie i ceny.','Local cost includes energy and upkeep. Payback assumes constant usage and prices.'):t('RTF to czas obliczeń podzielony przez czas nagrania. Wartość poniżej 1 oznacza pracę szybszą od czasu rzeczywistego. Koszt lokalny obejmuje energię i obsługę. Zwrot zakłada stałe użycie i ceny.','RTF is processing time divided by audio duration. Below 1 is faster than real time. Local cost includes energy and upkeep. Payback assumes constant usage and prices.'))+'</p>'+
       '<div class="actions"><button id="speechPdf" class="button" disabled>'+t('Pobierz raport PDF','Download PDF report')+'</button>'+
       '<a class="button secondary" href="'+t('quote','quoteEn')+'.html?service=automation">'+t('Zapytaj o wdrożenie','Discuss deployment')+'</a></div>';
     el('speechPdf').onclick=download;
@@ -62,6 +65,7 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
     } else if(e.target.id==='speechModel'){
       state().model=e.target.value;clearTrial();
     } else if(e.target.tagName==='INPUT' && !['spclip','spelapsed'].includes(e.target.id)){
+      if(['spwidth','spheight','splines'].includes(e.target.id)) clearTrial();
       state()[e.target.id.slice(2)]=e.target.value;
     }
     refresh(readHardware());
@@ -82,15 +86,7 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
     if(m.gb && h.disk<m.gb) issues.push(t('Zwolnij miejsce na pliki modelu.','Free space for the model files.'));
     return issues;
   }
-  function refresh(h) {
-    if(mode==='llm' || !catalogs[mode] || !el('speechModel')) return;
-    const key=JSON.stringify(h && [h.cpu,h.gpu,h.mode,h.ram,h.vram,h.os,h.disk]);
-    if(key!==lastHardware) clearTrial();
-    lastHardware=key;
-    result=null;
-    el('speechPdf').disabled=true;
-    el('speechResult').replaceChildren();
-    const db=catalogs[mode], m=current(), b=m.bench;
+  function speechInfo(h,db,m,b) {
     const stt=isStt(), issues=assess(h,m);
     const ref=stt?b.seconds/b.audioSeconds:(b.rtf ?? 1/b.realtime);
     const same=h && (m.device==='cuda'?h.gpu===b.reference && h.vram===8:h.cpu===b.reference);
@@ -110,30 +106,47 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
       t('Użycie komercyjne dozwolone na warunkach CC BY 4.0. Przy udostępnianiu modelu podaj autorów, źródło, licencję i zmiany. Używaj głosu za zgodą i sprawdź prawa do tekstu.','Commercial use permitted under CC BY 4.0. When sharing the model, credit authors, source, licence and changes. Obtain voice consent and check rights to the text.');
     el('rights').innerHTML='<b>'+t('Użycie komercyjne','Commercial use')+'</b><p class="small">'+
       link(db.engineUrl,db.engine+' · '+db.engineLicense)+' · '+link(m.url,(m.author || 'SYSTRAN')+' · '+t('wagi','weights'))+' · '+link(db.terms,db.license)+'</p><p class="small">'+terms+'</p>';
+    return {issues,source,terms,ref};
+  }
+  function refresh(h) {
+    if(mode==='llm' || !catalogs[mode] || !el('speechModel')) return;
+    const key=JSON.stringify(h && [h.cpu,h.gpu,h.mode,h.ram,h.vram,h.os,h.disk]);
+    if(key!==lastHardware) clearTrial();
+    lastHardware=key;
+    result=null;
+    el('speechPdf').disabled=true;
+    el('speechResult').replaceChildren();
+    const db=catalogs[mode], m=current(), b=m.bench;
     const read=(id,min=0,max=1e7,d=6)=>readNumber(el('sp'+id),min,max,d);
-    const amount=read('amount',stt ? .01 : 1,stt?44640:1e8,stt?2:0);
-    const pace=stt?1:read('pace',1,10000,0);
+    const stt=isStt();
+    const audio=visual()?null:speechInfo(h,db,m,b);
+    const audioAmount=visual()?0:read('amount',stt ? .01 : 1,stt?44640:1e8,stt?2:0);
+    const pace=visual()||stt?1:read('pace',1,10000,0);
     const trial=!!(el('spclip').value.trim() || el('spelapsed').value.trim());
     if(!trial) for(const id of ['spclip','spelapsed']) el(id).removeAttribute('aria-invalid');
-    const clip=trial?read('clip',.001):1,elapsed=trial?read('elapsed',.001):1;
-    const rtf=trial?elapsed/clip:ref, minutes=amount/pace, hours=minutes*rtf/60;
+    const clip=trial?(visual()?read('clip',1,1e7,0):read('clip',.001)):1,elapsed=trial?read('elapsed',.001):1;
+    const profile=visual()?images.estimate(ocr(),db,m,h,audioLang(),read,trial,clip,elapsed):null;
+    const {issues,source,terms}=profile||audio;
+    const rtf=trial?elapsed/clip:audio?.ref, minutes=audioAmount/pace;
+    const hours=profile?.hours??minutes*rtf/60, amount=profile?.amount??audioAmount;
     const watts=read('watts',1,100000),price=read('price'),fee=read('fee'),plan=read('plan');
     const purchase=read('purchase'),maintenance=read('maintenance');
     const invalid=[watts,price,fee,plan,purchase,maintenance].some(Number.isNaN);
     el('speechCostError').textContent=invalid?t('Sprawdź kwoty i pobór mocy. Wpisz liczby nieujemne i moc powyżej zera.','Check costs and power. Use non-negative amounts and positive power.'):'';
-    const error=!Number.isFinite(clip+elapsed)?t('Podaj oba czasy próbki w sekundach lub wyczyść oba pola.','Enter both sample times in seconds or clear both fields.'):
+    const error=profile?.error||(!Number.isFinite(clip+elapsed)?t('Podaj oba czasy próbki w sekundach lub wyczyść oba pola.','Enter both sample times in seconds or clear both fields.'):
       !Number.isFinite(hours)?(stt?t('Podaj od 0,01 do 44 640 minut.','Enter 0.01 to 44,640 minutes.'):
       t('Wpisz całkowitą liczbę znaków i tempo od 1 do 10 000 znaków/min.','Enter whole characters and a pace from 1 to 10,000 characters/min.')):
-      hours>744?t('Ponad 744 h obliczeń miesięcznie. Zmniejsz obciążenie lub sprawdź pomiar.','Over 744 processing hours per month. Reduce workload or check the measurement.'):'';
+      hours>744?t('Ponad 744 h obliczeń miesięcznie. Zmniejsz obciążenie lub sprawdź pomiar.','Over 744 processing hours per month. Reduce workload or check the measurement.'):'');
     el('speechError').textContent=error;
     if(invalid || error || !h) return;
-    const kwh=hours*watts/1000, local=kwh*price+maintenance, cloud=plan+fee*(stt?amount:amount/1000);
+    const kwh=hours*watts/1000, local=kwh*price+maintenance, cloud=plan+fee*(visual()||stt?amount:amount/1000);
     const delta=Number((cloud-local).toFixed(8));
     const payback=!purchase?t('Bez zakupu','No purchase'):delta<=0?t('Brak zwrotu','No payback'):
       (purchase/delta<.01?'< '+fmt(.01):fmt(purchase/delta))+t(' mies.',' mo.');
-    const heading=trial?t('Własny pomiar','Your measurement'):t('Scenariusz referencyjny','Reference scenario');
+    const rate=profile?.rate||'RTF '+fmt(rtf,5);
+    const heading=profile?profile.heading:trial?t('Własny pomiar','Your measurement'):t('Scenariusz referencyjny','Reference scenario');
     const rows=[
-      [t('Długość nagrania','Audio duration'),seconds(minutes*60)],
+      profile?.speed||[t('Długość nagrania','Audio duration'),seconds(minutes*60)],
       [t('Czas obliczeń','Processing time'),seconds(hours*3600)],
       [t('Energia','Energy'),fmt(kwh,6)+' kWh'],
       [t('Lokalnie / mies.','Local / month'),cost(local)],
@@ -142,17 +155,17 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
        cost(Math.abs(delta))],
       [t('Zwrot za sprzęt','Hardware payback'),payback]
     ];
-    const warning=issues.length?t('Wyłącznie symulacja. Sprawdź ograniczenia sprzętu.','Simulation only. Check hardware limits.'):
+    const warning=profile?profile.warning:issues.length?t('Wyłącznie symulacja. Sprawdź ograniczenia sprzętu.','Simulation only. Check hardware limits.'):
       t('Szacunek bez ładowania modelu. Zweryfikuj pamięć i zgodność środowiska.','Estimate excludes model loading. Verify memory and runtime compatibility.');
-    el('speechResult').innerHTML='<b class="kicker">'+heading+' · RTF '+fmt(rtf,5)+'</b><strong class="big">'+
+    el('speechResult').innerHTML='<b class="kicker">'+heading+' · '+rate+'</b><strong class="big">'+
       seconds(hours*3600)+'</strong><p>'+t('Obliczenia w miesiącu','Monthly processing time')+'</p>'+
       rows.filter((_,i)=>i!==1).map(row).join('')+'<p class="small">'+warning+'</p>';
-    result={heading,rows,source,warning,terms,db,m,b,rtf,h,issues,trial,clip,elapsed,amount,pace,watts,price,fee,plan,purchase,maintenance};
+    result={profile,rate,heading,rows,source,warning,terms,db,m,b,rtf,h,issues,trial,clip,elapsed,amount,pace,watts,price,fee,plan,purchase,maintenance};
     el('speechPdf').disabled=false;
   }
   function download() {
     if(!result) return;
-    const {heading,rows,source,warning,terms,db,m,b,rtf,h,issues,trial,clip,elapsed,amount,pace,watts,price,fee,plan,purchase,maintenance}=result;
+    const {profile,rate,heading,rows,source,warning,terms,db,m,b,rtf,h,issues,trial,clip,elapsed,amount,pace,watts,price,fee,plan,purchase,maintenance}=result;
     const page=document.createElement('canvas');
     page.width=1785;page.height=2526;
     const g=page.getContext('2d');
@@ -175,11 +188,11 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
     box(28,4,red);
     text('3EN4ALL   /   '+mode.toUpperCase()+'     ·     '+new Date().toLocaleDateString(pl?'pl-PL':'en-GB'),54,11,true,38,510,red);
     text(title()+'   /   '+audioLang().toUpperCase(),94,25,true);
-    text(m.name+' · '+m.device.toUpperCase()+' '+b.precision,121,15,true);
+    text(m.name+' · '+m.device.toUpperCase()+' '+(b.precision||''),121,15,true);
     text([h.os,h.cpu,h.ram+' GiB RAM',h.mode==='gpu'?h.gpu+' '+h.vram+' GiB VRAM':'',h.disk+' GB'].filter(Boolean).join(' · '),145);
-    text(heading+'   ·   RTF '+fmt(rtf,5),181,14,true,38,510,red);
-    text(trial?fmt(elapsed,6)+' s / '+fmt(clip,6)+' s':source,202);
-    text(isStt()?fmt(amount)+' min':fmt(amount)+t(' znaków',' characters')+' · '+fmt(pace)+t(' znaków/min',' characters/min'),223);
+    text(heading+'   ·   '+rate,181,14,true,38,510,red);
+    text(profile?source:trial?fmt(elapsed,6)+' s / '+fmt(clip,6)+' s':source,202);
+    text(profile?profile.workload:isStt()?fmt(amount)+' min':fmt(amount)+t(' znaków',' characters')+' · '+fmt(pace)+t(' znaków/min',' characters/min'),223);
     rows.forEach(([a,b],i)=>{
       const y=257+31*i;
       box(y-17,28,i%2?'#f4f7f6':'#e5efeb');
@@ -190,14 +203,15 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
     text(t('Chmura ','Cloud ')+cost(plan)+' + '+fmt(fee,6)+' PLN / '+unit(),530);
     lines(warning+' '+issues.join(' '),552);
     text(t('Licencje i źródła','Licences and sources'),613,14,true,38,510,red);
-    text(db.engine+' · '+db.engineLicense+'   /   '+(m.author || 'SYSTRAN')+' · '+db.license,637,11,true);
+    text(profile?db.license+' · '+(ocr()?'PaddleOCR Det + Latin Rec':m.name):db.engine+' · '+db.engineLicense+'   /   '+(m.author || 'SYSTRAN')+' · '+db.license,637,11,true);
     lines(terms,659);
+    if(profile) lines(ocr()?db.detector:t('Test wyboru, tabela 2. Czas zależy od sprzętu i długości odpowiedzi.','Multiple-choice test, table 2. Time depends on hardware and answer length.'),704);
     text(m.url,722,10);text(b.url,740,10);text(db.terms,758,10);
     box(778,1,'#b5c6c1');
     text('portfolio.3en4all.com/services/'+(pl?'localAi.html':'localAiEn.html'),804,11,true);
     const a=document.createElement('a');
     a.href=URL.createObjectURL(a4Pdf(page));
-    a.download='localAiSpeech'+suffix()+(pl?'Pl':'En')+'.pdf';
+    a.download=(visual()?'localAi':'localAiSpeech')+suffix()+(pl?'Pl':'En')+'.pdf';
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   }
   async function activate(next) {
@@ -217,18 +231,19 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
           if(!response.ok) throw Error();
           return response.json();
         }));
-        const safe=url=>/^https:\/\/(github\.com|huggingface\.co|creativecommons\.org|opensource\.org)\//.test(url);
-        if(!safe(db.engineUrl)||!safe(db.terms)||!['pl','en'].every(lang=>db.models.some(m=>m.languages.includes(lang)))) throw Error();
+        const isImage=next==='ocr'||next==='vision';
+        const safe=url=>/^https:\/\/(github\.com|huggingface\.co|creativecommons\.org|opensource\.org|www\.apache\.org|arxiv\.org|www\.paddleocr\.ai|paddlepaddle\.github\.io)\//.test(url);
+        if((!isImage&&!safe(db.engineUrl))||!safe(db.terms)||!['pl','en'].every(lang=>db.models.some(m=>m.languages.includes(lang)))) throw Error();
         for(const m of db.models) {
           m.bench=tests.find(b=>b.id===m.id);
           const b=m.bench;
-          if(!b || !safe(m.url) || !safe(b.url) || !(next==='stt'?b.seconds>0 && b.audioSeconds>0:b.rtf>0 || b.realtime>0)) throw Error();
+          if(!b || !safe(m.url) || !safe(b.url) || !(isImage?images.validate(next==='ocr',db,m,b,safe):next==='stt'?b.seconds>0 && b.audioSeconds>0:b.rtf>0 || b.realtime>0)) throw Error();
         }
         catalogs[next]=db;
       }
       if(mode===next) draw();
     } catch {
-      if(mode===next) setup.textContent=t('Błąd danych mowy. Odśwież stronę przez HTTP lub HTTPS.','Speech data unavailable. Reload over HTTP or HTTPS.');
+      if(mode===next) setup.textContent=t('Błąd danych modelu. Odśwież stronę przez HTTP lub HTTPS.','Model data unavailable. Reload over HTTP or HTTPS.');
     }
   }
   for(const button of buttons) button.onclick=()=>activate(button.dataset.mode);

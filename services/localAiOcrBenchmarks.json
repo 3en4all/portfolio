@@ -1,0 +1,20 @@
+[
+  {
+    "id": "latin5-cpu",
+    "url": "https://paddlepaddle.github.io/PaddleX/3.4/en/pipeline_usage/tutorials/ocr_pipelines/OCR.html",
+    "reference": "Xeon Gold 6271C",
+    "run": "PaddleX 3.0.3 · Ubuntu 20.04 · Normal",
+    "detectMs": 57.77,
+    "lineMs": 21.2,
+    "latinAccuracy": 84.7
+  },
+  {
+    "id": "latin5-cuda",
+    "url": "https://paddlepaddle.github.io/PaddleX/3.4/en/pipeline_usage/tutorials/ocr_pipelines/OCR.html",
+    "reference": "NVIDIA Tesla T4",
+    "run": "PaddleX 3.0.3 · Ubuntu 20.04 · Normal",
+    "detectMs": 10.67,
+    "lineMs": 5.43,
+    "latinAccuracy": 84.7
+  }
+]

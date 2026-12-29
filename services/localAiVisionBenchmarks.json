@@ -1,0 +1,22 @@
+[
+  {
+    "id": "qwen",
+    "url": "https://arxiv.org/html/2602.14073v1",
+    "test": "MMBench v1.1 DEV",
+    "table": 2,
+    "accuracy": {
+      "pl": 75.56,
+      "en": 80.62
+    }
+  },
+  {
+    "id": "pixtral",
+    "url": "https://arxiv.org/html/2602.14073v1",
+    "test": "MMBench v1.1 DEV",
+    "table": 2,
+    "accuracy": {
+      "pl": 82.06,
+      "en": 84.31
+    }
+  }
+]
