@@ -1,0 +1,4 @@
+[
+  {"id":"small","precision":"INT8","reference":"Intel Core i7-12700K","run":"CPU · 8 threads · beam 5","audioSeconds":780,"seconds":102,"memoryMB":1477,"url":"https://github.com/SYSTRAN/faster-whisper#small-model-on-cpu"},
+  {"id":"large-v2","precision":"INT8","reference":"NVIDIA RTX 3070 Ti","run":"8 GB · CUDA 12.4 · beam 5","audioSeconds":780,"seconds":59,"memoryMB":2926,"url":"https://github.com/SYSTRAN/faster-whisper#large-v2-model-on-gpu"}
+]

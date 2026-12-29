@@ -1,0 +1,12 @@
+{
+  "engine":"Pocket TTS",
+  "engineLicense":"MIT",
+  "engineUrl":"https://github.com/kyutai-labs/pocket-tts",
+  "license":"CC BY 4.0",
+  "terms":"https://creativecommons.org/licenses/by/4.0/",
+  "models":[
+    {"id":"pl6-int8","name":"Pocket TTS Polish 6L","languages":["pl"],"device":"cpu","gb":0.44,"author":"shefowl","url":"https://huggingface.co/shefowl/pocket-tts-polish-6l"},
+    {"id":"pl6-fp32","name":"Pocket TTS Polish 6L","languages":["pl"],"device":"cpu","gb":0.44,"author":"shefowl","url":"https://huggingface.co/shefowl/pocket-tts-polish-6l"},
+    {"id":"kyutai-en","name":"Pocket TTS English","languages":["en"],"device":"cpu","author":"Kyutai","url":"https://huggingface.co/kyutai/pocket-tts"}
+  ]
+}

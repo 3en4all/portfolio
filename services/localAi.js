@@ -8,6 +8,7 @@
   const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const hardware = el('machine'), budget = el('budget'), f = hardware.elements;
   const reports = document.querySelectorAll('.report');
+  const speech=window.createSpeechSelector?.({el,t,fmt,money,esc,readNumber,readHardware,pl});
   let presets=[],benchmarks,limits;
   const priorities = {
     chat:['general','large','small','light','coder'],
@@ -374,6 +375,7 @@
 
   function update() {
     const h=readHardware();
+    speech?.refresh(h);
     const c=costs();
     report=null;
     if (h && catalog) {
@@ -412,7 +414,7 @@
   budget.addEventListener('input',update);
   el('reset').onclick=()=>{
     clearMeasurements();selected=target=null;el('length').value='256';
-    hardware.reset();budget.reset();preset(0);expanded=false;update();
+    hardware.reset();budget.reset();preset(0);expanded=false;speech?.reset();update();
   };
   el('more').onclick=()=>{ expanded=!expanded;renderCards(report?.items || rank(readHardware())); };
   el('main').addEventListener('click',async event=>{

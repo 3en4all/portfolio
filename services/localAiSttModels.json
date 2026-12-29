@@ -1,0 +1,11 @@
+{
+  "engine":"faster-whisper",
+  "engineLicense":"MIT",
+  "engineUrl":"https://github.com/SYSTRAN/faster-whisper",
+  "license":"MIT",
+  "terms":"https://opensource.org/license/mit",
+  "models":[
+    {"id":"small","name":"Whisper Small","languages":["pl","en"],"device":"cpu","gb":0.486,"url":"https://huggingface.co/Systran/faster-whisper-small"},
+    {"id":"large-v2","name":"Whisper Large v2","languages":["pl","en"],"device":"cuda","gb":3.09,"url":"https://huggingface.co/Systran/faster-whisper-large-v2"}
+  ]
+}

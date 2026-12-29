@@ -8,5 +8,8 @@
   {"os":"Linux","cpu":"AMD Ryzen 9","ram":64,"disk":200,"mode":"gpu","gpu":"NVIDIA RTX 3090","vram":24},
   {"os":"Windows","cpu":"Intel Core i5-12400","ram":16,"disk":120,"mode":"cpu"},
   {"os":"Linux","cpu":"AMD Ryzen 7 7700","ram":32,"disk":120,"mode":"cpu"},
-  {"os":"macOS","cpu":"Apple M4","ram":24,"disk":120,"mode":"shared"}
+  {"os":"macOS","cpu":"Apple M4","ram":24,"disk":120,"mode":"shared"},
+  {"os":"Windows","cpu":"Intel Core i7-12700K","ram":32,"disk":120,"mode":"cpu"},
+  {"os":"Linux","cpu":"Intel Core i7-12700K","ram":32,"disk":120,"mode":"gpu","gpu":"NVIDIA RTX 3070 Ti","vram":8},
+  {"os":"macOS","cpu":"MacBook Air M4","ram":16,"disk":120,"mode":"shared"}
 ]

@@ -1,0 +1,5 @@
+[
+  {"id":"pl6-int8","precision":"INT8","reference":"Desktop CPU","run":"12 × PL · ≈47 s","rtf":0.11,"weightsMB":125,"url":"https://huggingface.co/shefowl/pocket-tts-polish-6l#speed"},
+  {"id":"pl6-fp32","precision":"FP32","reference":"Desktop CPU","run":"12 × PL · ≈47 s","rtf":0.21,"weightsMB":341,"url":"https://huggingface.co/shefowl/pocket-tts-polish-6l#speed"},
+  {"id":"kyutai-en","precision":"","reference":"MacBook Air M4","run":"CPU · ≈6×","realtime":6,"url":"https://huggingface.co/kyutai/pocket-tts"}
+]
