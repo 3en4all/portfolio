@@ -43,8 +43,8 @@
 .model .command code { font-size: .8rem; }
 .model a { font-size: .88rem; }
 #more { margin-top: 18px; }
-#aiMode { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin-bottom:18px; }
-#aiMode button { display:flex; flex-direction:column; gap:4px; background:var(--card); color:var(--ink); text-align:left; text-decoration:none; padding:15px 19px; border:1px solid var(--line); border-radius:9px; }
+#aiMode { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px; margin-bottom:18px; }
+#aiMode button { display:flex; flex-direction:column; gap:4px; background:var(--card); color:var(--ink); text-align:left; text-decoration:none; padding:15px 12px; border:1px solid var(--line); border-radius:9px; }
 #aiMode b { color:var(--accent); font-size:.8rem; letter-spacing:.09em; }
 #aiMode button:hover,#aiMode [aria-pressed=true] { border-color:var(--accent); background:var(--soft); }
 #aiMode [aria-pressed=true] { box-shadow:inset 4px 0 var(--accent); }
@@ -57,8 +57,8 @@
 #speechCosts .big { font-size:clamp(1.6rem,3vw,2.4rem); }
 #speechSetup .ref { padding:12px 16px; background:var(--soft); border-radius:6px; margin:14px 0; }
 #speechSetup .ref p { margin:4px 0; }
-@media(max-width:1080px) {
-  #aiMode { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:1150px) {
+  #aiMode { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
 @media(max-width:680px) {
   #aiMode { grid-template-columns:1fr; gap:6px; }

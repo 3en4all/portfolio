@@ -1,0 +1,45 @@
+{
+  "license": "Apache-2.0",
+  "terms": "https://www.apache.org/licenses/LICENSE-2.0",
+  "models": [
+    {
+      "id": "wan21",
+      "name": "Wan2.1 T2V 1.3B",
+      "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+      "gb": 17.6,
+      "vramGB": 8.19,
+      "device": "cuda",
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "promptLanguage": "en"
+    },
+    {
+      "id": "wan22",
+      "name": "Wan2.2 TI2V 5B",
+      "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+      "gb": 34.2,
+      "vramGB": 24,
+      "device": "cuda",
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "promptLanguage": "en"
+    },
+    {
+      "id": "cog2",
+      "name": "CogVideoX-2B",
+      "url": "https://huggingface.co/zai-org/CogVideoX-2b",
+      "gb": 13.8,
+      "vramGB": 4,
+      "device": "cuda",
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "promptLanguage": "en"
+    }
+  ]
+}

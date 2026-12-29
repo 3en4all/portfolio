@@ -5,23 +5,25 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
   const saved={}, catalogs={};
   let mode='llm', result, lastHardware;
   const isStt=()=>mode==='stt';
-  const generating=()=>mode==='image';
+  const video=()=>mode==='video';
+  const generating=()=>mode==='image'||video();
   const visual=()=>generating()||mode==='ocr'||mode==='vision';
   const ocr=()=>mode==='ocr';
-  const suffix=()=>generating()?'Image':visual()?(ocr()?'Ocr':'Vision'):isStt()?'Stt':'Tts';
-  const title=()=>generating()?t('Generowanie obrazów','Image generation'):visual()?images.title(ocr()):isStt()?t('Transkrypcja','Transcription'):t('Synteza mowy','Speech synthesis');
+  const suffix=()=>video()?'Video':generating()?'Image':visual()?(ocr()?'Ocr':'Vision'):isStt()?'Stt':'Tts';
+  const title=()=>video()?t('Generowanie wideo','Video generation'):generating()?t('Generowanie obrazów','Image generation'):visual()?images.title(ocr()):isStt()?t('Transkrypcja','Transcription'):t('Synteza mowy','Speech synthesis');
   const audioLang=()=>el('audioLang').value;
-  const unit=()=>visual()?images.unit(ocr()):isStt()?t('minutę','minute'):t('1000 znaków','1,000 characters');
+  const unit=()=>video()?t('sekundę','second'):visual()?images.unit(ocr()):isStt()?t('minutę','minute'):t('1000 znaków','1,000 characters');
   const link=(url,label)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(label)+' ↗</a>';
   const input=(key,label,value)=>'<label>'+label+'<input autocomplete="off" inputmode="decimal" id="sp'+key+'" value="'+esc(value)+'"></label>';
-  const generator=window.createImageProfile({el,t,fmt,esc,input,link});
+  const profileTools={el,t,fmt,esc,input,link};
+  const generators={image:window.createImageProfile(profileTools),video:window.createVideoProfile(profileTools)};
   const images=window.createVisualProfile({el,t,fmt,esc,input,link});
   const row=([a,b])=>'<div class="line"><span>'+esc(a)+'</span><strong>'+esc(b)+'</strong></div>';
   const cost=n=>n>0 && n<.01?'< '+money(.01):money(n);
   const seconds=n=>n<.001?'< '+fmt(.001,3)+' s':n<60?fmt(n,3)+' s':n<3600?fmt(n/60)+' min':fmt(n/3600)+' h';
   const current=()=>catalogs[mode].models.find(m=>m.id===el('speechModel').value);
-  const state=()=>saved[mode] ||= {language:pl?'pl':'en',width:ocr()?2480:1024,height:generating()?1024:ocr()?3508:768,steps:4,variants:3,lines:30,duration:3,amount:generating()?100:visual()?1000:isStt()?60:9000,pace:900,price:1.2,
-    watts:generating()?400:100,fee:generating()?0.2:visual()?0.05:isStt()?0.03:0.08,plan:0,purchase:0,maintenance:0};
+  const state=()=>saved[mode] ||= {language:pl?'pl':'en',width:ocr()?2480:1024,height:generating()?1024:ocr()?3508:768,steps:video()?50:4,variants:video()?2:3,lines:30,duration:video()?5:3,fps:16,amount:video()?10:generating()?100:visual()?1000:isStt()?60:9000,pace:900,price:1.2,
+    watts:generating()?400:100,fee:video()?0.5:generating()?0.2:visual()?0.05:isStt()?0.03:0.08,plan:0,purchase:0,maintenance:0};
   function renderOptions() {
     const models=catalogs[mode].models.filter(m=>m.languages.includes(audioLang()));
     el('speechModel').replaceChildren(...models.map(m=>new Option(
@@ -34,19 +36,20 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
     setup.innerHTML='<h2>02 &nbsp; '+title()+'</h2><label>'+(generating()?t('Język promptu','Prompt language'):visual()?(ocr()?t('Język dokumentu','Document language'):t('Język pytania','Question language')):t('Język nagrania','Audio language'))+
       '<select id="audioLang"><option value="pl">Polski</option><option value="en">English</option></select></label>'+
       '<label>'+t('Model i tryb','Model and mode')+'<select id="speechModel"></select></label>'+
-      (generating()?generator.form(a):visual()?images.form(ocr(),a):'<div class="pair">'+input('amount',isStt()?t('Minuty nagrań / mies.','Audio minutes / month'):t('Znaki / mies.','Characters / month'),a.amount)+
+      (generating()?generators[mode].form(a):visual()?images.form(ocr(),a):'<div class="pair">'+input('amount',isStt()?t('Minuty nagrań / mies.','Audio minutes / month'):t('Znaki / mies.','Characters / month'),a.amount)+
       (isStt()?'':input('pace',t('Tempo (znaki/min)','Pace (characters/min)'),a.pace))+'</div>'+
       '<p class="small">'+(isStt()?t('Podaj łączny czas wszystkich nagrań.','Use the total duration of all recordings.'):
       t('Tempo jest przykładowe. Podziel liczbę znaków ze spacjami przez minuty gotowego nagrania.','Pace is illustrative. Divide characters including spaces by minutes of finished audio.'))+'</p>')+
       '<div id="speechRef" class="ref"></div><details id="measurement"><summary>'+t('Użyj własnego pomiaru','Use your own measurement')+'</summary>'+
-      '<p class="small">'+(generating()?t('Policz wszystkie obrazy w próbce, także odrzucone. Zmiana modelu, języka, wymiarów, kroków lub sprzętu usuwa pomiar.',
+      '<p class="small">'+(video()?t('Podaj liczbę prób i łączny czas obliczeń. Zmiana modelu, języka, sprzętu lub parametrów klipu usuwa pomiar.',
+        'Enter total takes and total processing time. Changing model, language, hardware or clip settings clears the sample.'):generating()?t('Policz wszystkie obrazy w próbce, także odrzucone. Zmiana modelu, języka, wymiarów, kroków lub sprzętu usuwa pomiar.',
         'Count every generated image, including rejected variants. Changing model, language, dimensions, steps or hardware clears the sample.'):visual()?t('Wpisz liczbę stron lub obrazów oraz czas całej próbki. Zmiana profilu, wymiarów lub sprzętu usuwa pomiar.','Enter pages or images and total sample time. Profile, dimension or hardware changes clear the measurement.'):t('Wpisz oba czasy dla tego modelu lub pozostaw oba pola puste. Zmiana modelu, języka lub sprzętu usuwa pomiar.','Enter both times for this model or leave both blank. Changing model, language or hardware clears the measurement.'))+'</p>'+
-      '<div class="pair">'+input('clip',visual()?(ocr()?t('Strony w próbce','Sample pages'):t('Obrazy w próbce','Sample images')):isStt()?t('Nagranie wejściowe (s)','Input audio (s)'):t('Gotowe nagranie (s)','Output audio (s)'),'')+
+      '<div class="pair">'+input('clip',video()?t('Klipy w próbce','Sample clips'):visual()?(ocr()?t('Strony w próbce','Sample pages'):t('Obrazy w próbce','Sample images')):isStt()?t('Nagranie wejściowe (s)','Input audio (s)'):t('Gotowe nagranie (s)','Output audio (s)'),'')+
       input('elapsed',t('Czas obliczeń (s)','Processing time (s)'),'')+'</div></details>'+
       '<p role="alert" id="speechError"></p><div class="sources" id="rights"></div>';
     el('audioLang').value=a.language;
     renderOptions();
-    if(generating()) el('imageDefaults').onclick=()=>{generator.defaults(a,current().bench);clearTrial();refresh(readHardware());};
+    if(generating()) el('imageDefaults').onclick=()=>{generators[mode].defaults(a,current().bench);clearTrial();refresh(readHardware());};
     costs.innerHTML='<h2>03 &nbsp; '+t('Czas i koszty miesięczne','Monthly time and costs')+'</h2>'+
       '<div class="layout"><div class="box"><p class="small">'+t('Przykładowe ceny w PLN. Wpisz swoje stawki i średni pobór mocy całego komputera.','Example prices in PLN. Enter your own rates and average whole-system power draw.')+'</p>'+
       '<div class="pair">'+input('watts',t('Pobór mocy (W)','Power (W)'),a.watts)+input('price',t('Prąd (PLN/kWh)','Energy (PLN/kWh)'),a.price)+
@@ -82,9 +85,9 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
       state().language=audioLang();renderOptions();clearTrial();
     } else if(e.target.id==='speechModel'){
       state().model=e.target.value;clearTrial();
-      if(generating()) generator.defaults(state(),current().bench);
+      if(generating()) generators[mode].defaults(state(),current().bench);
     } else if(e.target.tagName==='INPUT' && !['spclip','spelapsed'].includes(e.target.id)){
-      if(['spwidth','spheight','splines','spsteps'].includes(e.target.id)) clearTrial();
+      if(['spwidth','spheight','splines','spsteps','spduration','spfps'].includes(e.target.id)) clearTrial();
       state()[e.target.id.slice(2)]=e.target.value;
     }
     refresh(readHardware());
@@ -147,7 +150,7 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
     const trial=!!(el('spclip').value.trim() || el('spelapsed').value.trim());
     if(!trial) for(const id of ['spclip','spelapsed']) el(id).removeAttribute('aria-invalid');
     const clip=trial?(visual()?read('clip',1,1e7,0):read('clip',.001)):1,elapsed=trial?read('elapsed',.001):1;
-    const profile=generating()?generator.estimate(db,m,h,audioLang(),read,trial,clip,elapsed):visual()?images.estimate(ocr(),db,m,h,audioLang(),read,trial,clip,elapsed):null;
+    const profile=generating()?generators[mode].estimate(db,m,h,audioLang(),read,trial,clip,elapsed):visual()?images.estimate(ocr(),db,m,h,audioLang(),read,trial,clip,elapsed):null;
     const {issues,source,terms}=profile||audio;
     const rtf=trial?elapsed/clip:audio?.ref, minutes=audioAmount/pace;
     const hours=profile?.hours??minutes*rtf/60, amount=profile?.amount??audioAmount;
@@ -182,8 +185,8 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
     el('speechResult').innerHTML='<b class="kicker">'+heading+' · '+rate+'</b><strong class="big">'+
       seconds(hours*3600)+'</strong><p>'+t('Obliczenia w miesiącu','Monthly processing time')+'</p>'+
       rows.filter((_,i)=>i!==1).map(row).join('')+
-      (generating()?row([t('Lokalnie / gotową grafikę','Local / final image'),cost(local/profile.count)])+
-      row([t('Chmura / gotową grafikę','Cloud / final image'),cost(cloud/profile.count)])+ '<p class="small">'+esc(profile.workload)+'</p>':'')+'<p class="small">'+warning+'</p>';
+      (generating()?row([video()?t('Lokalnie / gotowy klip','Local / final clip'):t('Lokalnie / gotową grafikę','Local / final image'),cost(local/profile.count)])+
+      row([video()?t('Chmura / gotowy klip','Cloud / final clip'):t('Chmura / gotową grafikę','Cloud / final image'),cost(cloud/profile.count)])+ '<p class="small">'+esc(profile.workload)+'</p>':'')+'<p class="small">'+warning+'</p>';
     result={local,cloud,profile,rate,heading,rows,source,warning,terms,db,m,b,rtf,h,issues,trial,clip,elapsed,amount,pace,watts,price,fee,plan,purchase,maintenance};
     el('speechPdf').disabled=false;
     if(generating()) el('imagePreview').disabled=false;
@@ -232,7 +235,7 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
     lines(terms,659);
     if(generating()) {
       lines(profile.prompt,586);
-      text(t('Za gotową grafikę','Per final image')+' · '+t('lokalnie ','local ')+cost(local/profile.count)+' · '+t('chmura ','cloud ')+cost(cloud/profile.count),704,10);
+      text((video()?t('Za gotowy klip','Per final clip'):t('Za gotową grafikę','Per final image'))+' · '+t('lokalnie ','local ')+cost(local/profile.count)+' · '+t('chmura ','cloud ')+cost(cloud/profile.count),704,10);
       if(m.encoderTerms) text(m.encoderTerms,740,10);
     } else if(profile) lines(ocr()?db.detector:t('Test wyboru, tabela 2. Czas zależy od sprzętu i długości odpowiedzi.','Multiple-choice test, table 2. Time depends on hardware and answer length.'),704);
     text(m.url,722,10);if(b.url!==m.url) text(b.url,740,10);text(db.terms,758,10);
@@ -275,13 +278,13 @@ window.createSpeechSelector=({el,t,fmt,money,esc,readNumber,readHardware,pl})=>{
           if(!response.ok) throw Error();
           return response.json();
         }));
-        const isImage=next==='ocr'||next==='vision'||next==='image';
+        const isImage=next==='ocr'||next==='vision'||!!generators[next];
         const safe=url=>/^https:\/\/(github\.com|huggingface\.co|creativecommons\.org|opensource\.org|www\.apache\.org|arxiv\.org|www\.paddleocr\.ai|paddlepaddle\.github\.io|modelsthatrun\.dev|openmdw\.ai)\//.test(url);
         if((!isImage&&!safe(db.engineUrl))||!safe(db.terms)||!['pl','en'].every(lang=>db.models.some(m=>m.languages.includes(lang)))) throw Error();
         for(const m of db.models) {
           m.bench=tests.find(b=>b.id===m.id);
           const b=m.bench;
-          if(!b || !safe(m.url) || !safe(b.url) || !(next==='image'?generator.validate(m,b,safe):isImage?images.validate(next==='ocr',db,m,b,safe):next==='stt'?b.seconds>0 && b.audioSeconds>0:b.rtf>0 || b.realtime>0)) throw Error();
+          if(!b || !safe(m.url) || !safe(b.url) || !(generators[next]?generators[next].validate(m,b,safe):isImage?images.validate(next==='ocr',db,m,b,safe):next==='stt'?b.seconds>0 && b.audioSeconds>0:b.rtf>0 || b.realtime>0)) throw Error();
         }
         catalogs[next]=db;
       }
