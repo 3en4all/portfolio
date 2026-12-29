@@ -1,0 +1,52 @@
+{
+  "license": "Apache-2.0",
+  "terms": "https://www.apache.org/licenses/LICENSE-2.0",
+  "models": [
+    {
+      "id": "klein4b",
+      "name": "FLUX.2 [klein] 4B",
+      "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+      "gb": 14.87,
+      "device": "cuda",
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "testedPrompts": [
+        "en"
+      ]
+    },
+    {
+      "id": "home641",
+      "name": "HomeIMG 641M · epoch19",
+      "url": "https://huggingface.co/cpral/HomeIMG-641M-PL-EN-epoch19",
+      "encoderGB": 4.1,
+      "encoder": "Poziomka-Baza",
+      "encoderLicense": "OpenMDW-1.1",
+      "encoderTerms": "https://openmdw.ai/license/",
+      "device": "cuda",
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "testedPrompts": [
+        "pl",
+        "en"
+      ]
+    },
+    {
+      "id": "zTurbo",
+      "name": "Z-Image-Turbo",
+      "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+      "gb": 30.58,
+      "device": "cuda",
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "testedPrompts": [
+        "en"
+      ]
+    }
+  ]
+}

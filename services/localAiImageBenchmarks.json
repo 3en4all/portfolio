@@ -1,0 +1,45 @@
+[
+  {
+    "id": "klein4b",
+    "url": "https://modelsthatrun.dev/models/flux-2-klein/",
+    "reference": "NVIDIA RTX 4090",
+    "precision": "BF16",
+    "width": 1024,
+    "height": 1024,
+    "batch": 1,
+    "method": "Diffusers 0.42.1, CUDA 13.0, seed 0, 2 warm-ups, 10 timed images, median of 3 runs",
+    "steps": 4,
+    "guidance": 1,
+    "seconds": 1.3,
+    "peakGiB": 20
+  },
+  {
+    "id": "home641",
+    "url": "https://huggingface.co/cpral/HomeIMG-641M-PL-EN-epoch19",
+    "width": 256,
+    "height": 256,
+    "steps": 50,
+    "guidance": 3,
+    "approxVramGB": 8,
+    "test": "FD-DINOv2",
+    "captions": 4096,
+    "scores": {
+      "pl": 29.29,
+      "en": 28.9
+    }
+  },
+  {
+    "id": "zTurbo",
+    "url": "https://modelsthatrun.dev/models/z-image/",
+    "reference": "NVIDIA RTX 4090",
+    "precision": "BF16",
+    "width": 1024,
+    "height": 1024,
+    "batch": 1,
+    "method": "Diffusers 0.42.1, CUDA 13.0, seed 0, 2 warm-ups, 10 timed images, median of 3 runs",
+    "steps": 9,
+    "guidance": 0,
+    "seconds": 4.5,
+    "peakGiB": 22.7
+  }
+]
