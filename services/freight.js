@@ -135,5 +135,7 @@
     }
   };
   load(true);
+  window.formTransfer?.calculator(fields);
+  update();
   window.addEventListener('pageshow', update);
 })();

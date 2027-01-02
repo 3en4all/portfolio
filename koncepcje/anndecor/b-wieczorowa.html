@@ -15,6 +15,12 @@ header b{font:500 24px Georgia,serif;letter-spacing:.3em;text-transform:uppercas
 .mos i:last-child{background:linear-gradient(160deg,#4a3b2c,#c39a5d)}
 .svc{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2b2730;margin:0 64px}
 .svc div{padding:26px 24px 0 0}.svc h3{font:400 21px Georgia,serif;margin:0 0 4px;color:#d8b26e}.svc p{margin:0;color:#a59d93;font-size:15px}
+@media(max-width:800px){
+header{display:block;padding:18px 16px}nav{display:flex;flex-wrap:wrap;gap:4px 14px}header span{margin:0}
+.hero{grid-template-columns:minmax(0,1fr);padding:28px 16px;gap:24px;overflow-wrap:anywhere}
+.hero h1{font-size:clamp(32px,9vw,48px)}.hero a{padding:12px 16px}
+.mos{grid-template-rows:110px 110px}.svc{grid-template-columns:1fr;margin:0 16px 24px}.svc div{padding:18px 0 0}
+}
 </style></head><body>
 <header><b>AnnDecor</b><nav><span>Realizacje</span><span>Oferta</span><span>Kontakt</span></nav></header>
 <div class="hero"><div><small>Agencja dekoracji i eventów</small><h1>Wieczór, który <em>wygląda</em> tak, jak go sobie wymarzyliście.</h1><p>Światło, kwiaty, tkaniny i stół — zaprojektowane i ustawione przez jeden zespół.</p><a>Zarezerwuj konsultację</a></div>

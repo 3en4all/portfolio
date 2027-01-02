@@ -58,6 +58,13 @@
       (location.hash === '#configurator' ? '#configurator' : '');
   }
 
+  // The visitor may change the configuration and the language before returning.
+  const enquiry = window.formTransfer?.take();
+  if (enquiry) {
+    window.formTransfer.bind(language, () => enquiry);
+    window.formTransfer.bind(quote, () => enquiry);
+  }
+
   function changeLayout(step) {
     picker.selectedIndex = (picker.selectedIndex + step + layouts.length) % layouts.length;
     update(true);

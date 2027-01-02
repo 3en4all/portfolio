@@ -53,6 +53,13 @@
     set('cashback', cash === null ? missing : payback(setup, cash));
   }
 
+  const language = document.querySelector('.lang');
+  function alignLanguageLink() {
+    language.hash = ['#roi', '#roi-form', '#roi-result'].includes(location.hash) ? location.hash : '';
+  }
+  alignLanguageLink();
+  window.addEventListener('hashchange', alignLanguageLink);
+  window.formTransfer?.calculator(fields);
   form.addEventListener('input', update);
   form.addEventListener('reset', () => setTimeout(update, 0));
   form.addEventListener('submit', event => event.preventDefault());
